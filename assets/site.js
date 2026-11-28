@@ -158,8 +158,7 @@
       setSpeed();window.addEventListener('resize',setSpeed);
     });
   }
-  /* ---------- moving video gallery: rows of silent loops, click opens the full video ---------- */
-  var REEL_ROWS=3, REEL_SPEED=38; /* number of rows, pixels per second */
+  /* ---------- video gallery: a still grid of silent loops, click opens the full video ---------- */
   function vurl(f){return 'commercial-videos/'+encodeURIComponent(f)}
   function purl(f){return 'commercial-videos/previews/'+encodeURIComponent(f)}
   function buildReel(box,list,previews){
@@ -202,11 +201,10 @@
       var p=v.play();if(p&&p.catch)p.catch(function(){});
     }
 
-    function tile(it,real){
+    function tile(it){
       var b=el('button','reel-tile'),v=d.createElement('video');
       b.type='button';
       b.setAttribute('aria-label','צפייה בסרטון: '+(it.title||clean(it.file)));
-      if(!real){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
       v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
       v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
       if(previews.indexOf(it.file)>-1){
@@ -221,35 +219,19 @@
       return b;
     }
 
-    /* each half of a row must be at least as wide as the screen, so the loop has no gaps */
-    var wide=Math.max(window.innerWidth,(window.screen&&screen.width)||0,1280);
-    /* whole rounds only, so the same video never appears twice in a row where the halves meet */
-    var perSet=list.length*Math.ceil((Math.ceil(wide/110)+1)/list.length);
-    var tracks=[];
-    for(var r=0;r<REEL_ROWS;r++){
-      var row=el('div','reel-row'),track=el('div','reel-track '+(r%2?'to-left':'to-right'));
-      var shift=Math.round(r*list.length/REEL_ROWS);
-      for(var half=0;half<2;half++){
-        var set=el('div','reel-set');
-        for(var i=0;i<perSet;i++)set.appendChild(tile(list[(i+shift)%list.length],r===0&&half===0&&i<list.length));
-        track.appendChild(set);
-      }
-      row.appendChild(track);box.appendChild(row);tracks.push(track);
-    }
+    /* every video appears once; the tiles wrap into as many rows as needed */
+    var grid=el('div','reel-grid');
+    list.forEach(function(it){grid.appendChild(tile(it))});
+    box.appendChild(grid);
 
-    var toggle=el('button','reel-toggle','עצירת התנועה');toggle.type='button';
+    var toggle=el('button','reel-toggle','עצירת הסרטונים');toggle.type='button';
     toggle.addEventListener('click',function(){
       userPaused=!userPaused;
-      box.classList.toggle('is-paused',userPaused);
-      toggle.textContent=userPaused?'המשך תנועה':'עצירת התנועה';
+      toggle.textContent=userPaused?'הפעלת הסרטונים':'עצירת הסרטונים';
       syncAll();
     });
     box.appendChild(toggle);
 
-    /* the width is 0 while the section is filtered out, so measure again when it appears */
-    function setSpeed(){tracks.forEach(function(t){var w=t.firstChild.offsetWidth;if(w)t.style.animationDuration=(w/REEL_SPEED)+'s'})}
-    setSpeed();window.addEventListener('resize',setSpeed);
-    if('ResizeObserver' in window)new ResizeObserver(setSpeed).observe(tracks[0].firstChild);
     if(!io){loops.forEach(function(v){v._vis=true});syncAll()}
     d.addEventListener('visibilitychange',syncAll);
     if(reduce.addEventListener)reduce.addEventListener('change',syncAll);
