@@ -75,6 +75,7 @@ h1{font-size:clamp(2.1rem,9.5vw,3.2rem);font-weight:900;margin:1rem 0}
 
 /* hero visual */
 .visual{position:relative;min-height:300px;max-width:440px;width:100%;margin-inline:auto}
+@media (max-width:899px){.visual{display:none}}
 .browser{position:absolute;inset:14px 0 auto 18px;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;transform:rotate(-2deg)}
 .browser-bar{display:flex;align-items:center;gap:.35rem;padding:.65rem .8rem;background:#f1f3fb;border-bottom:1px solid var(--line)}
 .browser-bar i{width:10px;height:10px;border-radius:50%;background:#cbd2ea}
