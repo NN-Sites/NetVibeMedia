@@ -265,6 +265,9 @@ footer p{margin-top:.8rem;max-width:30em}
 .work video,.work img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1020;display:block}
 .work video{aspect-ratio:9/16;max-height:70vh;object-fit:contain}
 .work-body{padding:.9rem 1.1rem 1.2rem}
+.gallery.logos-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.logos-gallery .work img{aspect-ratio:1;object-fit:contain;background:#f1f3fb}
+@media (min-width:700px){.gallery.logos-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .work-body h3{font-size:1.08rem;margin-bottom:.3rem}
 .work-body p{color:var(--muted);font-size:.95rem}
 .work-media{position:relative}

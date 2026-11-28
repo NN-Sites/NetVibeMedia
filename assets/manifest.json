@@ -21,7 +21,16 @@
     "walkie.jpg"
   ],
   "cards": [],
-  "brand": [],
+  "brand": [
+    "eyal-naftali.webp",
+    "fox.webp",
+    "johnny-tour.webp",
+    "maayan-nagar.webp",
+    "metukli.webp",
+    "ping.webp",
+    "tigerman-plus.webp",
+    "walkie.webp"
+  ],
   "logos": [
     "b-burger.webp",
     "ella-events.webp",

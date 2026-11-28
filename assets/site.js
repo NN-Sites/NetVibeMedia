@@ -265,7 +265,7 @@
       list.forEach(function(it){
         var card=el('article','work');
         var folder={sites:'websites-landing/',apps:'apps-showcase/',cards:'business-cards/',brand:'logo-design/'}[kind]||'business-cards/';
-        var img=el('img');img.src=folder+encodeURIComponent(it.image||it.file);img.alt=it.title||'';img.loading='lazy';img.decoding='async';
+        var img=el('img');img.src=folder+encodeURIComponent(it.image||it.file);img.alt=it.alt||it.title||'';img.loading='lazy';img.decoding='async';
         if((kind==='sites'||kind==='apps')&&it.url){
           /* screenshot with a visit button inside its lower edge */
           var media=el('div','work-media'),l=el('a','work-visit',kind==='apps'?'לאתר האפליקציה':'לכניסה לאתר');

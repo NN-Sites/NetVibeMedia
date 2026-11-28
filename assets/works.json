@@ -25,5 +25,14 @@
     {"image": "ping.jpg", "title": "Ping", "desc": "אפליקציה חברתית לשיתוף מיקום עם חברים", "url": "https://nn-sites.github.io/ping-site/"}
   ],
   "cards": [],
-  "brand": []
+  "brand": [
+    {"file": "johnny-tour.webp", "alt": "ג׳וני תור"},
+    {"file": "eyal-naftali.webp", "alt": "אייל נפתלי"},
+    {"file": "tigerman-plus.webp", "alt": "TigerManPlus"},
+    {"file": "fox.webp", "alt": "שועל"},
+    {"file": "ping.webp", "alt": "Ping"},
+    {"file": "walkie.webp", "alt": "Walkie"},
+    {"file": "maayan-nagar.webp", "alt": "מעין נגר"},
+    {"file": "metukli.webp", "alt": "מתוק לי"}
+  ]
 }
