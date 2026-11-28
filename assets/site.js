@@ -161,6 +161,8 @@
   /* ---------- video gallery: a still grid of silent loops, click opens the full video ---------- */
   function vurl(f){return 'commercial-videos/'+encodeURIComponent(f)}
   function purl(f){return 'commercial-videos/previews/'+encodeURIComponent(f)}
+  /* the business logo sits on top of the video on the page; the video file itself is untouched */
+  function logoImg(it){var i=el('img','reel-logo');i.src=it.logo;i.alt='';i.decoding='async';return i}
   function buildReel(box,list,previews){
     var reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
     var userPaused=false, player=null, loops=[];
@@ -184,7 +186,8 @@
         player=el('dialog','reel-player');
         var x=el('button','reel-close','✕');x.type='button';x.setAttribute('aria-label','סגירת הסרטון');
         var full=d.createElement('video');full.controls=true;full.playsInline=true;full.setAttribute('playsinline','');full.setAttribute('controlslist','nodownload');
-        player.appendChild(x);player.appendChild(full);player.appendChild(el('div','reel-caption'));
+        var stage=el('div','reel-stage');stage.appendChild(full);
+        player.appendChild(x);player.appendChild(stage);player.appendChild(el('div','reel-caption'));
         x.addEventListener('click',function(){player.close()});
         player.addEventListener('click',function(e){if(e.target===player)player.close()});
         player.addEventListener('close',function(){full.pause();full.removeAttribute('src');full.load();syncAll()});
@@ -193,9 +196,11 @@
       if(!player.showModal){window.location.href=vurl(it.file);return}
       var v=player.querySelector('video'),cap=player.querySelector('.reel-caption');
       cap.textContent='';
+      var old=player.querySelector('.reel-logo');if(old)old.remove();
+      if(it.logo)v.parentNode.appendChild(logoImg(it));
       if(it.title)cap.appendChild(el('h3',null,it.title));
       if(it.desc)cap.appendChild(el('p',null,it.desc));
-      v.setAttribute('aria-label',it.title||'סרטון פרסומת');
+      v.setAttribute('aria-label',it.title||(it.business?'סרטון פרסומת – '+it.business:'סרטון פרסומת'));
       v.src=vurl(it.file);
       player.showModal();syncAll();
       var p=v.play();if(p&&p.catch)p.catch(function(){});
@@ -204,7 +209,7 @@
     function tile(it){
       var b=el('button','reel-tile'),v=d.createElement('video');
       b.type='button';
-      b.setAttribute('aria-label','צפייה בסרטון: '+(it.title||clean(it.file)));
+      b.setAttribute('aria-label','צפייה בסרטון: '+(it.title||it.business||clean(it.file)));
       v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
       v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
       if(previews.indexOf(it.file)>-1){
@@ -215,6 +220,7 @@
         if(it.poster)v.poster=vurl(it.poster);
       }
       b.appendChild(v);b.appendChild(el('span','reel-play'));
+      if(it.logo)b.appendChild(logoImg(it));
       b.addEventListener('click',function(){openPlayer(it)});
       return b;
     }

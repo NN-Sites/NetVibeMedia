@@ -11,7 +11,17 @@
     {"file": "walkie.webp", "name": "Walkie"},
     {"file": "ping.webp", "name": "Ping"}
   ],
-  "videos": [],
+  "videos": [
+    {"file": "B-Burger-Ad-15s.mp4", "business": "B Burger", "logo": "client-logos/b-burger.webp"},
+    {"file": "Ella_Events_Promo_v5.mp4", "business": "אלה איוונטס", "logo": "client-logos/ella-events.webp"},
+    {"file": "EyalVan_TaxiVIP_TikTok_1080x1920.mp4", "business": "אייל נפתלי", "logo": "client-logos/eyal-naftali.webp"},
+    {"file": "NetVibeMedia_Short_01_Hila_natural.mp4", "business": "NetVibeMedia", "logo": "brand/logo-icon.svg"},
+    {"file": "ad_vertical_1080x1920.mp4", "business": "אייל נפתלי", "logo": "client-logos/eyal-naftali.webp"},
+    {"file": "promo-1080p.mp4", "business": "TigerManPlus", "logo": "client-logos/tigerman-plus.webp"},
+    {"file": "ג'וני תור - פרסומת.mp4", "business": "ג׳וני תור", "logo": "client-logos/johnny-tour.webp"},
+    {"file": "Eyal_Van_Cartoon.mp4", "business": "אייל נפתלי", "logo": "client-logos/eyal-naftali.webp"},
+    {"file": "Ella_Events_Food.mp4", "business": "אלה איוונטס", "logo": "client-logos/ella-events.webp"}
+  ],
   "sites": [
     {"image": "ella-events.jpg", "title": "אלה איוונטס", "desc": "אתר לקייטרינג חלבי", "url": "https://nn-sites.github.io/ella-events/"},
     {"image": "johnny-tour.jpg", "title": "ג׳וני תור", "desc": "אתר לחברת הסעות ו-VIP", "url": "https://nn-sites.github.io/JonnyTour/"},
