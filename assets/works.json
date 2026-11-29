@@ -23,11 +23,11 @@
     {"file": "Ella_Events_Food.mp4", "business": "אלה איוונטס", "logo": "client-logos/ella-events.webp"}
   ],
   "sites": [
-    {"image": "ella-events.jpg", "title": "אלה איוונטס", "desc": "אתר לקייטרינג חלבי", "url": "https://nn-sites.github.io/ella-events/"},
-    {"image": "johnny-tour.jpg", "title": "ג׳וני תור", "desc": "אתר לחברת הסעות ו-VIP", "url": "https://nn-sites.github.io/JonnyTour/"},
-    {"image": "eyal-naftali.jpg", "title": "אייל נפתלי VIP", "desc": "אתר לפתרונות נסיעה", "url": "https://nn-sites.github.io/EyalNaftaliTS/"},
     {"image": "b-burger.jpg", "title": "B Burger", "desc": "אתר למסעדת המבורגרים", "url": "https://nn-sites.github.io/BBurger/"},
+    {"image": "ella-events.jpg", "title": "אלה איוונטס", "desc": "אתר לקייטרינג חלבי", "url": "https://nn-sites.github.io/ella-events/"},
+    {"image": "eyal-naftali.jpg", "title": "אייל נפתלי VIP", "desc": "אתר לפתרונות נסיעה", "url": "https://nn-sites.github.io/EyalNaftaliTS/"},
     {"image": "tigerman-plus.jpg", "title": "TigerManPlus", "desc": "אתר קליפים ומדריכים לעורכים", "url": "https://nn-sites.github.io/TigerManPlus/"},
+    {"image": "johnny-tour.jpg", "title": "ג׳וני תור", "desc": "אתר לחברת הסעות ו-VIP", "url": "https://nn-sites.github.io/JonnyTour/"},
     {"image": "maayan-nagar.jpg", "title": "מעין נגר", "desc": "אתר ליועצת חינוכית ומטפלת LICBT", "url": "https://nn-sites.github.io/MaayanNagar/"}
   ],
   "apps": [
