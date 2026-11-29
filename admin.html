@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NetVibeMedia | לוח בקרה</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#082147">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/svg+xml" href="brand/logo-icon.svg">
+<link rel="icon" type="image/svg+xml" href="brand/logo-icon.svg?v=2">
 <link rel="icon" type="image/png" href="favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Gveret+Levin&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f6f8;--surface:#fff;--ink:#0f172a;--ink2:#1f2937;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;
-  --accent:#2563eb;--accent-d:#1d4ed8;--accent-bg:#eff6ff;
+  --bg:#f3f9ff;--surface:#fff;--ink:#082147;--ink2:#1f2937;--muted:#64748b;--line:#d5e8fa;--soft:#eaf5fe;
+  --accent:#1160d4;--accent-d:#0b4aad;--accent-bg:#eff6ff;
   --green:#15803d;--greenbg:#f0fdf4;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--sky:#0369a1;--skybg:#f0f9ff;
-  --side:#0f172a;--side2:#1e293b;
-  --shadow:0 1px 2px rgba(15,23,42,.05);
-  --shadow-lg:0 20px 40px -12px rgba(15,23,42,.25);
+  --side:#082147;--side2:#10356b;
+  --shadow:0 1px 2px rgba(8,33,71,.05);
+  --shadow-lg:0 20px 40px -12px rgba(8,33,71,.25);
   --r:10px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:100%;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,Arial,sans-serif;font-size:.95rem;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:.95rem;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
@@ -38,7 +38,7 @@ a{color:var(--accent)}
 .ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.45rem .95rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:500;font-size:.9rem;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s;box-shadow:var(--shadow)}
-.btn:hover{background:var(--soft);border-color:#cbd5e1}
+.btn:hover{background:var(--soft);border-color:#bfdcf3}
 .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
 .btn-danger{color:var(--red)}
@@ -62,18 +62,18 @@ img.mark{background:none!important;border-radius:0!important;object-fit:contain}
 .deny{background:var(--redbg);color:var(--red);border:1px solid #fecaca;border-radius:8px;padding:.7rem .9rem;font-weight:500;font-size:.88rem}
 
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);color:#cbd5e1;padding:1.2rem .8rem;display:flex;flex-direction:column;gap:1.4rem}
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:#bfdcf3;padding:1.2rem .8rem;display:flex;flex-direction:column;gap:1.4rem}
 .brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem;font-weight:600;font-size:1.05rem;color:#fff}
 .brand .mark{width:34px;height:34px;border-radius:8px;font-size:1.05rem;background:var(--accent)}
 .brand small{display:block;font-weight:400;color:#94a3b8;font-size:.72rem;line-height:1.1}
 .nav{display:grid;gap:.15rem}
-.nav button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:40px;padding:.4rem .75rem;border:0;background:transparent;border-radius:8px;font-weight:500;color:#cbd5e1;cursor:pointer;text-align:start;transition:background .15s,color .15s}
+.nav button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:40px;padding:.4rem .75rem;border:0;background:transparent;border-radius:8px;font-weight:500;color:#bfdcf3;cursor:pointer;text-align:start;transition:background .15s,color .15s}
 .nav button:hover{background:var(--side2);color:#fff}
 .nav button[aria-current=page]{background:var(--side2);color:#fff;box-shadow:inset -3px 0 0 var(--accent)}
-.nav .count{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#e2e8f0;font-size:.72rem;font-weight:600;padding:.05rem .45rem;border-radius:99px;min-width:1.5rem;text-align:center}
+.nav .count{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#d5e8fa;font-size:.72rem;font-weight:600;padding:.05rem .45rem;border-radius:99px;min-width:1.5rem;text-align:center}
 .side-foot{margin-top:auto;display:grid;gap:.6rem;font-size:.8rem;color:#94a3b8}
 .user{display:flex;align-items:center;gap:.5rem;background:var(--side2);border-radius:8px;padding:.5rem .65rem;word-break:break-all}
-.side .btn{background:transparent;color:#cbd5e1;border-color:#334155;box-shadow:none}
+.side .btn{background:transparent;color:#bfdcf3;border-color:#24497f;box-shadow:none}
 .side .btn:hover{background:var(--side2);color:#fff}
 .main{min-width:0;padding:1.5rem 2rem 4rem;max-width:1400px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
@@ -95,7 +95,7 @@ img.mark{background:none!important;border-radius:0!important;object-fit:contain}
 .goal p{color:var(--muted);font-size:.85rem}
 .meter{display:grid;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
 .meter-row{display:flex;justify-content:space-between;font-size:.82rem;font-weight:500;margin-bottom:.35rem;color:var(--ink2)}
-.bar{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.bar{height:8px;border-radius:99px;background:#d5e8fa;overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s ease;width:0}
 
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
@@ -109,7 +109,9 @@ img.mark{background:none!important;border-radius:0!important;object-fit:contain}
 .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:1.1rem}
 .grid2e{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .chart svg{width:100%;height:auto;display:block}
-.chart text{font-family:'Rubik',Arial,sans-serif}
+.side .grad-text{color:#7dd3fc}
+.chart text{font-family:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+h1,h2,h3,.kpi b,.brand{font-family:'Heebo','Assistant',Arial,sans-serif}
 .hbar{display:grid;gap:.85rem}
 .hbar-row .l{display:flex;justify-content:space-between;font-size:.86rem;font-weight:500;margin-bottom:.3rem}
 .hbar-row .l span:last-child{color:var(--muted);font-weight:400}
@@ -129,8 +131,8 @@ img.mark{background:none!important;border-radius:0!important;object-fit:contain}
 .search{position:relative;flex:1;min-width:200px}
 .search .icon{position:absolute;inset-inline-start:.8rem;top:50%;translate:0 -50%;color:var(--muted)}
 .search input{padding-inline-start:2.4rem}
-.inp,.sel,.ta{width:100%;min-height:40px;padding:.5rem .8rem;border-radius:8px;border:1px solid #cbd5e1;background:#fff;transition:border-color .15s,box-shadow .15s}
-.inp:focus,.sel:focus,.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.inp,.sel,.ta{width:100%;min-height:40px;padding:.5rem .8rem;border-radius:8px;border:1px solid #bfdcf3;background:#fff;transition:border-color .15s,box-shadow .15s}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(17,96,212,.15)}
 .ta{min-height:80px;resize:vertical}
 .toolbar .sel{width:auto;min-width:150px}
 .tbl-wrap{overflow-x:auto}
@@ -150,7 +152,7 @@ td.acts>div{display:flex;gap:.3rem}
 .chip.red{background:var(--redbg);color:var(--red);border-color:#fecaca}
 .chip.gray{background:var(--soft);color:#475569;border-color:var(--line)}
 .chip.indigo{background:var(--accent-bg);color:var(--accent-d);border-color:#bfdbfe}
-.chip.pink{background:var(--soft);color:#334155;border-color:var(--line)}
+.chip.pink{background:var(--soft);color:#24497f;border-color:var(--line)}
 .chip.sky{background:var(--skybg);color:var(--sky);border-color:#bae6fd}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
@@ -175,7 +177,7 @@ td.acts>div{display:flex;gap:.3rem}
 .field small{display:block;color:var(--muted);margin-top:.25rem;font-size:.76rem}
 
 dialog{border:0;padding:0;border-radius:12px;box-shadow:var(--shadow-lg);width:min(540px,calc(100vw - 1.5rem));max-height:calc(100vh - 2rem);background:#fff;color:var(--ink)}
-dialog::backdrop{background:rgba(15,23,42,.5)}
+dialog::backdrop{background:rgba(8,33,71,.5)}
 .dlg{padding:1.4rem;display:grid;gap:1rem}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .dlg-head h2{font-size:1.1rem;font-weight:600}
@@ -238,7 +240,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 <!-- AUTH -->
 <div class="auth" id="auth">
   <div class="auth-card">
-    <img class="mark" src="brand/logo-icon.svg" alt="" width="56" height="56">
+    <img class="mark" src="brand/logo-icon.svg?v=2" alt="" width="56" height="56">
     <div>
       <h1>אזור מנהל</h1>
       <p>הגישה מורשית לחשבון המערכת בלבד</p>
@@ -263,7 +265,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 <div class="app" id="app" hidden>
   <aside class="side">
     <div class="brand">
-      <img class="mark" src="brand/logo-icon.svg" alt="" width="40" height="40">
+      <img class="mark" src="brand/logo-icon.svg?v=2" alt="" width="40" height="40">
       <span>NetVibe<span class="grad-text">Media</span><small>לוח בקרה</small></span>
     </div>
     <nav class="nav" aria-label="ניווט ראשי" id="nav">
@@ -656,15 +658,15 @@ function renderOverview(){
   for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(mk(x))}
   const vals=months.map(m=>S.payments.filter(p=>p.month===m).reduce((s,p)=>s+p.amount,0));
   const max=Math.max(...vals,1);
-  let svg='<svg viewBox="0 0 600 230" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9333ea"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>';
-  for(let g=0;g<=3;g++){const y=30+g*50;svg+=`<line x1="10" x2="590" y1="${y}" y2="${y}" stroke="#e2e6f6" stroke-dasharray="4 5"/>`}
+  let svg='<svg viewBox="0 0 600 230" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1160d4"/></linearGradient></defs>';
+  for(let g=0;g<=3;g++){const y=30+g*50;svg+=`<line x1="10" x2="590" y1="${y}" y2="${y}" stroke="#d5e8fa" stroke-dasharray="4 5"/>`}
   months.forEach((m,i)=>{
     const slot=580/6,x=590-(i+1)*slot+slot*.2,w=slot*.6,h=vals[i]?Math.max(6,vals[i]/max*150):0,y=180-h;
     const isCur=m===c.cur;
-    if(h)svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${isCur?'url(#bg)':'#c7d2fe'}"/>`;
-    else svg+=`<rect x="${x}" y="176" width="${w}" height="4" rx="2" fill="#e2e6f6"/>`;
-    svg+=`<text x="${x+w/2}" y="${(h?y:176)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2540">${vals[i]?vals[i].toLocaleString('he-IL'):''}</text>`;
-    svg+=`<text x="${x+w/2}" y="205" text-anchor="middle" font-size="13" font-weight="${isCur?800:500}" fill="${isCur?'#4f46e5':'#4a5472'}">${esc(monthShort(m))}</text>`;
+    if(h)svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${isCur?'url(#bg)':'#a9d8f8'}"/>`;
+    else svg+=`<rect x="${x}" y="176" width="${w}" height="4" rx="2" fill="#d5e8fa"/>`;
+    svg+=`<text x="${x+w/2}" y="${(h?y:176)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#143563">${vals[i]?vals[i].toLocaleString('he-IL'):''}</text>`;
+    svg+=`<text x="${x+w/2}" y="205" text-anchor="middle" font-size="13" font-weight="${isCur?800:500}" fill="${isCur?'#1160d4':'#44597a'}">${esc(monthShort(m))}</text>`;
   });
   svg+='</svg>';
   $('chart').innerHTML=svg;

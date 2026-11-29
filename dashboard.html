@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Gveret+Levin&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Firebase SDKs -->
@@ -19,18 +19,20 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Rubik', 'sans-serif'] },
+                    fontFamily: { sans: ['Assistant', 'sans-serif'], head: ['Heebo', 'sans-serif'] },
                     colors: {
-                        dark: { 900: '#0B0F19', 800: '#111827', 700: '#1F2937' },
-                        brand: { cyan: '#00F2FE', purple: '#9D4EDD', pink: '#F72585' }
+                        dark: { 900: '#F3F9FF', 800: '#FFFFFF', 700: '#E3F3FF' },
+                        gray: { 400: '#44597A', 500: '#5D7192', 600: '#5D7192', 700: '#BFDCF3', 800: '#D5E8FA', 900: '#FFFFFF', 950: '#EEF7FF' },
+                        brand: { cyan: '#1160D4', purple: '#0A7CB8', pink: '#38BDF8' }
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #0B0F19; color: #F3F4F6; font-family: 'Rubik', sans-serif; }
-        .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        body { background-color: #F3F9FF; color: #082147; font-family: 'Assistant', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Heebo', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border: 1px solid #D5E8FA; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -45,11 +47,11 @@
                 <h1 class="text-2xl font-bold mb-1">NetVibeMedia Client Portal</h1>
                 <p class="text-gray-400 text-sm">התחבר לחשבונך כדי לצפות באתר ולבצע שינויים</p>
             </div>
-            <button onclick="loginWithGoogle()" class="w-full bg-gradient-to-r from-brand-cyan to-brand-purple hover:opacity-90 text-slate-900 font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-3">
+            <button onclick="loginWithGoogle()" class="w-full bg-gradient-to-r from-brand-cyan to-brand-purple hover:opacity-90 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-3">
                 <i class="fab fa-google text-lg"></i>
                 התחברות מהירה עם Google
             </button>
-            <div id="auth-error" class="text-red-400 text-sm hidden"></div>
+            <div id="auth-error" class="text-red-700 text-sm hidden"></div>
         </div>
     </div>
 
@@ -58,7 +60,7 @@
         <!-- Header -->
         <header class="glass-card sticky top-0 z-50 border-b border-gray-800 px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-gradient-to-tr from-brand-cyan to-brand-purple rounded-xl flex items-center justify-center text-slate-900 font-bold text-xl">
+                <div class="w-10 h-10 bg-gradient-to-tr from-brand-cyan to-brand-purple rounded-xl flex items-center justify-center text-white font-bold text-xl">
                     N
                 </div>
                 <div>
@@ -71,7 +73,7 @@
                     <div id="user-name" class="font-semibold text-sm"></div>
                     <div id="user-email" class="text-xs text-gray-400"></div>
                 </div>
-                <button onclick="logout()" class="text-gray-400 hover:text-white text-sm bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-700 transition">
+                <button onclick="logout()" class="text-gray-400 hover:text-blue-700 text-sm bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-700 transition">
                     התנתק <i class="fas fa-sign-out-alt mr-1"></i>
                 </button>
             </div>
@@ -85,7 +87,7 @@
                 <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
                     <div>
                         <div class="text-xs text-gray-400 mb-1">סטטוס האתר שלך</div>
-                        <div id="site-status" class="font-bold text-green-400 flex items-center gap-2">
+                        <div id="site-status" class="font-bold text-green-700 flex items-center gap-2">
                             <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span> באוויר
                         </div>
                     </div>
@@ -112,7 +114,7 @@
             </div>
 
             <!-- Edit Warning / Extra Info Banner -->
-            <div id="extra-fee-notice" class="hidden glass-card p-4 rounded-xl border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs flex items-center gap-3">
+            <div id="extra-fee-notice" class="hidden glass-card p-4 rounded-xl border-amber-500/30 bg-amber-500/10 text-amber-700 text-xs flex items-center gap-3">
                 <i class="fas fa-exclamation-triangle text-lg"></i>
                 <div>
                     <strong>שימו לב:</strong> ניצלתם את 3 השינויים הכלולים בחבילה החודשית. כל שינוי נוסף יחויב ב-10 ₪ בחשבונית הקרובה.
@@ -128,7 +130,7 @@
                         </h3>
                         <p class="text-xs text-gray-400">לחץ דאבל קליק על כל טקסט באתר כדי לערוך אותו באופן ישיר, ולאחר מכן לחץ על "שלח לבדיקה".</p>
                     </div>
-                    <button onclick="submitPendingEdits()" id="submit-edits-btn" class="bg-brand-cyan hover:bg-cyan-400 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2 shadow-lg opacity-50 cursor-not-allowed" disabled>
+                    <button onclick="submitPendingEdits()" id="submit-edits-btn" class="bg-brand-cyan hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2 shadow-lg opacity-50 cursor-not-allowed" disabled>
                         <i class="fas fa-paper-plane"></i> שלח לבדיקה (<span id="staged-count">0</span>)
                     </button>
                 </div>
@@ -266,8 +268,8 @@
             // Inject inline edit styling into iframe
             const style = doc.createElement('style');
             style.innerHTML = `
-                .netvibe-editable-hover { outline: 2px dashed #00F2FE !important; cursor: pointer !important; }
-                .netvibe-editing { outline: 2px solid #F72585 !important; background: rgba(247, 37, 133, 0.1) !important; }
+                .netvibe-editable-hover { outline: 2px dashed #38BDF8 !important; cursor: pointer !important; }
+                .netvibe-editing { outline: 2px solid #1160D4 !important; background: rgba(17, 96, 212, 0.1) !important; }
             `;
             doc.head.appendChild(style);
 
@@ -369,10 +371,10 @@
                         card.innerHTML = `
                             <div>
                                 <div class="text-gray-400 mb-1"><i class="far fa-clock ml-1"></i>${dateStr}</div>
-                                <div><span class="text-red-400 font-mono">${escapeHtml(edit.originalText || '')}</span> &larr; <span class="text-green-400 font-mono">${escapeHtml(edit.newText || '')}</span></div>
+                                <div><span class="text-red-700 font-mono">${escapeHtml(edit.originalText || '')}</span> &larr; <span class="text-green-700 font-mono">${escapeHtml(edit.newText || '')}</span></div>
                             </div>
                             <div>
-                                <span class="px-2 py-1 rounded-full ${edit.status === 'pending' ? 'bg-amber-500/20 text-amber-300' : 'bg-green-500/20 text-green-300'}">
+                                <span class="px-2 py-1 rounded-full ${edit.status === 'pending' ? 'bg-amber-500/20 text-amber-700' : 'bg-green-500/20 text-green-700'}">
                                     ${edit.status === 'pending' ? 'ממתין לאישור' : 'אושר ועודכן'}
                                 </span>
                             </div>
