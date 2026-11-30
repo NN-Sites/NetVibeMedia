@@ -24,8 +24,8 @@
     {"file": "Ella_Events_Food.mp4", "business": "אלה איוונטס", "logo": "client-logos/ella-events.webp"}
   ],
   "siteCategories": [
-    {"id": "transport", "name": "הסעות ומוניות"},
-    {"id": "food", "name": "אוכל ואירועים"},
+    {"id": "food", "name": "אוכל ומסעדות"},
+    {"id": "transport", "name": "מוניות והסעות"},
     {"id": "care", "name": "טיפול וייעוץ"},
     {"id": "content", "name": "תוכן ועריכה"}
   ],

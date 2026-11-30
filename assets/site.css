@@ -39,6 +39,8 @@ ol{list-style:none;margin:0;padding:0}
 /* border-box: otherwise the gradient repeats inside the transparent border and leaves off-colour edges */
 .btn-primary{background:var(--grad) border-box;color:#fff;box-shadow:0 10px 28px -8px rgba(56,189,248,.55)}
 .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-wa{background:#0f7a40;color:#fff}
+.btn-wa:hover{background:#0b6233;color:#fff}
 .btn-sm{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;border-radius:13px}
 .btn-block{width:100%}
 
@@ -119,7 +121,7 @@ h2{font-size:clamp(1.65rem,7vw,2.4rem);font-weight:900}
 .plan-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:.6rem}
 .i1{background:linear-gradient(135deg,#1160d4,#1d6fe0)}.i2{background:linear-gradient(135deg,#1673d1,#0a7cb8)}.i3{background:linear-gradient(135deg,#0284c7,#1160d4)}.i4{background:linear-gradient(135deg,#0a7cb8,#38bdf8)}
 .plan h3{font-size:1.05rem;font-weight:800;line-height:1.25}
-.plan .desc{display:none;color:var(--muted);font-size:.97rem;margin:.4rem 0 1rem}
+.plan .desc{flex:1;color:var(--muted);font-size:.85rem;line-height:1.45;margin:.4rem 0 .9rem}
 .amount{display:flex;align-items:baseline;gap:.25rem;flex-wrap:wrap;padding-bottom:.6rem;margin-bottom:.6rem;border-bottom:1px dashed var(--line)}
 .amount b{font-size:1.65rem;font-weight:900;letter-spacing:-.03em;line-height:1}
 .amount span{color:var(--muted);font-weight:500;font-size:.8rem}
@@ -335,7 +337,7 @@ body.acc-contrast :focus-visible{outline-color:#ffea00!important;box-shadow:none
   .plan{padding:1.4rem 1.2rem}
   .plan-ico{width:48px;height:48px;border-radius:14px;margin-bottom:.9rem}
   .plan h3{font-size:1.3rem}
-  .plan .desc{display:block}
+  .plan .desc{font-size:.97rem}
   .amount{padding-bottom:1rem;margin-bottom:1rem;gap:.35rem}
   .amount b{font-size:2.4rem}
   .amount span{font-size:.95rem}

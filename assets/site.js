@@ -30,21 +30,19 @@
   /* ---------- WhatsApp orders (everything except websites / landing pages) ---------- */
   var WA='972533752747';
   var WA_SERVICES={
-    landing:{label:'דף נחיתה',intent:'בדף נחיתה',price:'500 ₪ לחודש'},
-    website:{label:'אתר תדמית',intent:'באתר תדמית',price:'700 ₪ לחודש'},
-    other:{label:'',intent:'בשירותים שלכם',price:''},
-    video1:{label:'סרטון פרסומת',intent:'ביצירת סרטון פרסומת',price:'250 ₪ (מבצע, במקום 500 ₪)'},
-    video2:{label:'2 סרטוני פרסומת',intent:'ביצירת 2 סרטוני פרסומת',price:'400 ₪'},
-    card:{label:'כרטיס ביקור',intent:'בעיצוב כרטיס ביקור',price:'50 ₪'},
-    logo:{label:'עיצוב לוגו',intent:'בעיצוב לוגו',price:'30 ₪'},
-    logoanim:{label:'לוגו עם אנימציה',intent:'בעיצוב לוגו עם אנימציה',price:'50 ₪ (30 ₪ לוגו + 20 ₪ אנימציה)'}
+    landing:{intent:'בדף נחיתה'},
+    website:{intent:'באתר תדמית'},
+    other:{intent:'בשירותים שלכם'},
+    video1:{intent:'בסרטון פרסומת'},
+    card:{intent:'בעיצוב כרטיס ביקור'},
+    logo:{intent:'בעיצוב לוגו'},
+    logoanim:{intent:'בלוגו עם אנימציה'}
   };
   function waLink(key,info){
     var sv=WA_SERVICES[key];if(!sv)return null;
     info=info||{};
     var NL=String.fromCharCode(10);
-    var L=['היי, אני מתעניין '+sv.intent+' 🙂','',
-      (sv.price?'ראיתי באתר ש'+sv.label+' עולה *'+sv.price+'*, ואשמח לשמוע עוד פרטים, לתאם ולהתחיל.':'ראיתי את האתר ואשמח לשמוע עוד על השירותים והמחירים.')];
+    var L=['היי, אני מתעניין '+sv.intent+' 🙂','','ראיתי את האתר ואשמח לקבל הצעת מחיר.'];
     var det=[];
     if(info.name)det.push('👤 *שם:* '+info.name);
     if(info.phone)det.push('📞 *טלפון:* '+info.phone);
@@ -63,7 +61,8 @@
 
   /* mobile-first sticky call-to-action (hidden on desktop by CSS, and while the contact form is on screen) */
   var cta=d.createElement('div');cta.className='m-cta';
-  cta.innerHTML='<a class="btn btn-primary" href="./#contact">קבלו הצעה בחינם</a>';
+  cta.innerHTML='<a class="btn btn-wa" target="_blank" rel="noopener">יצירת קשר והצעת מחיר בוואטסאפ</a>';
+  cta.firstChild.href=waLink('other');
   d.body.appendChild(cta);
   var contactSec=d.getElementById('contact');
   if(contactSec&&'IntersectionObserver' in window){new IntersectionObserver(function(es){cta.classList.toggle('off',es[0].isIntersecting)}).observe(contactSec)}
@@ -312,7 +311,7 @@
   var form=d.getElementById('order-form'), statusEl=d.getElementById('form-status'), submitBtn=d.getElementById('submit-btn');
   var nameI=d.getElementById('f-name'), phoneI=d.getElementById('f-phone');
   var FB={apiKey:"AIzaSyBYrdNSkWx8gUzkTyIMuIEKWMFfyU4ZuNs",authDomain:"netvibe-media.firebaseapp.com",projectId:"netvibe-media",storageBucket:"netvibe-media.firebasestorage.app",messagingSenderId:"345459958522",appId:"1:345459958522:web:5a7c1ee5517d8e60499f43",measurementId:"G-VQL10G9K24"};
-  var SERVICES={landing:'דף נחיתה',website:'אתר תדמית',video1:'סרטון פרסומת',video2:'2 סרטוני פרסומת',card:'כרטיס ביקור',other:'לא בטוח'};
+  var SERVICES={landing:'דף נחיתה',website:'אתר תדמית',video1:'סרטון פרסומת',card:'כרטיס ביקור',logo:'עיצוב לוגו',logoanim:'לוגו עם אנימציה',other:'לא בטוח'};
   var fbPromise=null;
   function loadFirebase(){
     if(!fbPromise){fbPromise=Promise.all([
