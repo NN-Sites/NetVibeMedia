@@ -10,7 +10,8 @@
     {"file": "maayan-nagar.webp", "name": "מעין נגר"},
     {"file": "walkie.webp", "name": "Walkie"},
     {"file": "ping.webp", "name": "Ping"},
-    {"file": "oren-taxi.webp", "name": "OREN TAXI"}
+    {"file": "oren-taxi.webp", "name": "OREN TAXI"},
+    {"file": "hillel-barbershop.webp", "name": "המספרה של הלל"}
   ],
   "videos": [
     {"file": "B-Burger-Ad-15s.mp4", "business": "B Burger", "logo": "client-logos/b-burger.webp"},
@@ -27,6 +28,7 @@
     {"id": "food", "name": "אוכל ומסעדות"},
     {"id": "transport", "name": "מוניות והסעות"},
     {"id": "care", "name": "טיפול וייעוץ"},
+    {"id": "beauty", "name": "מספרות וטיפוח"},
     {"id": "content", "name": "תוכן ועריכה"}
   ],
   "sites": [
@@ -36,7 +38,8 @@
     {"image": "oren-taxi.jpg", "title": "OREN TAXI", "desc": "אתר למוניות אורן מולדבסקי", "url": "https://nn-sites.github.io/oren-taxi/", "cat": "transport"},
     {"image": "tigerman-plus.jpg", "title": "TigerManPlus", "desc": "אתר קליפים ומדריכים לעורכים", "url": "https://nn-sites.github.io/TigerManPlus/", "cat": "content"},
     {"image": "johnny-tour.jpg", "title": "ג׳וני תור", "desc": "אתר לחברת הסעות ו-VIP", "url": "https://nn-sites.github.io/JonnyTour/", "cat": "transport"},
-    {"image": "maayan-nagar.jpg", "title": "מעין נגר", "desc": "אתר ליועצת חינוכית ומטפלת LICBT", "url": "https://nn-sites.github.io/MaayanNagar/", "cat": "care"}
+    {"image": "maayan-nagar.jpg", "title": "מעין נגר", "desc": "אתר ליועצת חינוכית ומטפלת LICBT", "url": "https://nn-sites.github.io/MaayanNagar/", "cat": "care"},
+    {"image": "hillel-barbershop.jpg", "title": "המספרה של הלל", "desc": "אתר למספרה במזכרת בתיה", "url": "https://nn-sites.github.io/hillel-barbershop/", "cat": "beauty"}
   ],
   "apps": [
     {"image": "walkie.jpg", "title": "Walkie", "desc": "אפליקציה לתחבורה ציבורית בזמן אמת", "url": "https://nn-sites.github.io/walkie/"},
@@ -52,6 +55,7 @@
     {"file": "walkie.webp", "alt": "Walkie"},
     {"file": "maayan-nagar.webp", "alt": "מעין נגר"},
     {"file": "metukli.webp", "alt": "מתוק לי"},
-    {"file": "oren-taxi.webp", "alt": "OREN TAXI"}
+    {"file": "oren-taxi.webp", "alt": "OREN TAXI"},
+    {"file": "hillel-barbershop.webp", "alt": "המספרה של הלל"}
   ]
 }
