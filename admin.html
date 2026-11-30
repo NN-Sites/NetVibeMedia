@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NetVibeMedia | לוח בקרה</title>
+<title>NetVibeMedia | הלקוחות שלי</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#082147">
 <meta name="color-scheme" content="light">
@@ -11,1015 +11,446 @@
 <link rel="icon" type="image/png" href="favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Gveret+Levin&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f3f9ff;--surface:#fff;--ink:#082147;--ink2:#1f2937;--muted:#64748b;--line:#d5e8fa;--soft:#eaf5fe;
-  --accent:#1160d4;--accent-d:#0b4aad;--accent-bg:#eff6ff;
-  --green:#15803d;--greenbg:#f0fdf4;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--sky:#0369a1;--skybg:#f0f9ff;
-  --side:#082147;--side2:#10356b;
-  --shadow:0 1px 2px rgba(8,33,71,.05);
-  --shadow-lg:0 20px 40px -12px rgba(8,33,71,.25);
-  --r:10px;
-}
+:root{--bg:#f3f9ff;--ink:#082147;--muted:#5b6b84;--line:#d5e8fa;--soft:#eaf5fe;--accent:#1160d4;--green:#15803d;--greenbg:#f0fdf4;--amber:#92400e;--amberbg:#fffbeb;--red:#b91c1c}
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:100%;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:.95rem;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant',system-ui,'Segoe UI',Arial,sans-serif;font-size:1rem;line-height:1.45}
 [hidden]{display:none!important}
-button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,p{margin:0}
 a{color:var(--accent)}
-.icon{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-:focus{outline:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.grad-text{color:var(--accent)}
-.num{font-variant-numeric:tabular-nums}
-.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.45rem .95rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:500;font-size:.9rem;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s;box-shadow:var(--shadow)}
-.btn:hover{background:var(--soft);border-color:#bfdcf3}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
-.btn-danger{color:var(--red)}
-.btn-danger:hover{background:var(--redbg);border-color:#fecaca;color:var(--red)}
-.btn-block{width:100%}
-.btn-sm{min-height:32px;padding:.2rem .65rem;font-size:.82rem;border-radius:7px}
-.btn-icon{width:34px;min-height:34px;padding:0}
-.btn-green{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}
-.btn-green:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--soft)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#0b4aad}
+.btn-link{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:32px;padding:.2rem .4rem;font-weight:500}
+.btn-link:hover{background:none;color:var(--ink)}
+.btn-danger{color:var(--red);margin-inline-end:auto}
 
-.auth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem;background:var(--bg)}
-.auth-card{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:2.2rem 2rem;text-align:center;box-shadow:var(--shadow-lg);display:grid;gap:1.2rem;justify-items:center}
-img.mark{background:none!important;border-radius:0!important;object-fit:contain}
-.mark{width:44px;height:44px;border-radius:10px;background:var(--side);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
-.auth-card h1{font-size:1.3rem;font-weight:600}
-.auth-card p{color:var(--muted);font-size:.9rem}
-.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--accent);animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.g-btn{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:500;cursor:pointer;box-shadow:var(--shadow)}
-.g-btn:hover{background:var(--soft)}
-.deny{background:var(--redbg);color:var(--red);border:1px solid #fecaca;border-radius:8px;padding:.7rem .9rem;font-weight:500;font-size:.88rem}
+.auth{min-height:100vh;display:grid;place-items:center;padding:1rem}
+.auth-card{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:2rem;text-align:center;display:grid;gap:1rem;justify-items:center}
+.err{color:var(--red);font-weight:600}
 
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);color:#bfdcf3;padding:1.2rem .8rem;display:flex;flex-direction:column;gap:1.4rem}
-.brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem;font-weight:600;font-size:1.05rem;color:#fff}
-.brand .mark{width:34px;height:34px;border-radius:8px;font-size:1.05rem;background:var(--accent)}
-.brand small{display:block;font-weight:400;color:#94a3b8;font-size:.72rem;line-height:1.1}
-.nav{display:grid;gap:.15rem}
-.nav button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:40px;padding:.4rem .75rem;border:0;background:transparent;border-radius:8px;font-weight:500;color:#bfdcf3;cursor:pointer;text-align:start;transition:background .15s,color .15s}
-.nav button:hover{background:var(--side2);color:#fff}
-.nav button[aria-current=page]{background:var(--side2);color:#fff;box-shadow:inset -3px 0 0 var(--accent)}
-.nav .count{margin-inline-start:auto;background:rgba(255,255,255,.08);color:#d5e8fa;font-size:.72rem;font-weight:600;padding:.05rem .45rem;border-radius:99px;min-width:1.5rem;text-align:center}
-.side-foot{margin-top:auto;display:grid;gap:.6rem;font-size:.8rem;color:#94a3b8}
-.user{display:flex;align-items:center;gap:.5rem;background:var(--side2);border-radius:8px;padding:.5rem .65rem;word-break:break-all}
-.side .btn{background:transparent;color:#bfdcf3;border-color:#24497f;box-shadow:none}
-.side .btn:hover{background:var(--side2);color:#fff}
-.main{min-width:0;padding:1.5rem 2rem 4rem;max-width:1400px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
-.top h1{font-size:1.45rem;font-weight:600;letter-spacing:-.01em}
-.top p{color:var(--muted);font-size:.88rem}
-.top-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-.panel{display:grid;gap:1.1rem}
+.wrap{max-width:960px;margin:0 auto;padding:1.2rem 1rem 3rem;display:grid;gap:1rem}
+header{display:flex;align-items:center;gap:.7rem}
+header h1{font-size:1.35rem;margin-inline-end:auto}
 
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.card-pad{padding:1.2rem 1.3rem}
-.card h2{font-size:.98rem;font-weight:600}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
-.card-head p{color:var(--muted);font-size:.82rem;margin-top:.1rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.stat span{display:block;color:var(--muted);font-size:.85rem}
+.stat b{font-size:1.5rem;font-variant-numeric:tabular-nums}
 
-.goal{border-radius:var(--r);padding:1.4rem 1.5rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid var(--accent);display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center;box-shadow:var(--shadow)}
-.goal .tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent-bg);color:var(--accent-d);padding:.15rem .65rem;border-radius:6px;font-size:.78rem;font-weight:600}
-.goal h2{color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:600;margin:.6rem 0 .3rem;line-height:1.3}
-.goal h2 b{color:var(--accent);font-weight:700}
-.goal p{color:var(--muted);font-size:.85rem}
-.meter{display:grid;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
-.meter-row{display:flex;justify-content:space-between;font-size:.82rem;font-weight:500;margin-bottom:.35rem;color:var(--ink2)}
-.bar{height:8px;border-radius:99px;background:#d5e8fa;overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s ease;width:0}
+.inp{width:100%;min-height:42px;padding:.5rem .75rem;border-radius:8px;border:1px solid #bfdcf3;background:#fff}
+.inp:focus{border-color:var(--accent);outline:2px solid rgba(17,96,212,.25)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters .inp{flex:1;min-width:180px;width:auto}
+.filters .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.kpi{padding:1.1rem 1.2rem;display:grid;gap:.3rem}
-.kpi-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-weight:500;font-size:.82rem}
-.kpi-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
-.kpi b{font-size:1.65rem;font-weight:600;letter-spacing:-.02em;line-height:1.15}
-.kpi small{color:var(--muted);font-size:.78rem}
-.c-green{background:var(--greenbg);color:var(--green)}.c-indigo{background:var(--accent-bg);color:var(--accent)}.c-amber{background:var(--amberbg);color:var(--amber)}.c-pink{background:var(--soft);color:#475569}.c-sky{background:var(--skybg);color:var(--sky)}
+.list{display:grid;gap:.6rem}
+.client{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) 100px 140px 245px;gap:.8rem;align-items:center}
+.client.off{opacity:.6}
+.who{min-width:0}
+.who h2{font-size:1.08rem}
+.who small{color:var(--muted);font-size:.85rem}
+.chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
+.chip{background:var(--soft);border-radius:6px;padding:.05rem .55rem;font-size:.8rem;font-weight:600;color:#24497f}
+.notes{color:var(--muted);font-size:.85rem;margin-top:.3rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.price b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.price small{color:var(--muted);font-size:.8rem}
+.pay{min-height:42px;width:100%}
+.pay.no{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
+.pay.yes{background:var(--greenbg);border-color:#86efac;color:var(--green)}
+.acts{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap}
+.empty{background:#fff;border:1px dashed #bfdcf3;border-radius:10px;padding:2rem 1rem;text-align:center;color:var(--muted)}
 
-.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:1.1rem}
-.grid2e{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-.chart svg{width:100%;height:auto;display:block}
-.side .grad-text{color:#7dd3fc}
-.chart text{font-family:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
-h1,h2,h3,.kpi b,.brand{font-family:'Heebo','Assistant',Arial,sans-serif}
-.hbar{display:grid;gap:.85rem}
-.hbar-row .l{display:flex;justify-content:space-between;font-size:.86rem;font-weight:500;margin-bottom:.3rem}
-.hbar-row .l span:last-child{color:var(--muted);font-weight:400}
-.hbar-row .t{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
-.hbar-row .t i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
+summary{cursor:pointer;font-weight:700}
+.lead{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:.6rem 0 0;margin-top:.6rem}
+.lead>div:first-child{margin-inline-end:auto;min-width:0;overflow-wrap:anywhere}
+.lead small{display:block;color:var(--muted)}
+footer{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;margin-top:1rem}
 
-.list{display:grid;gap:.5rem}
-.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .8rem;background:#fff;border:1px solid var(--line);border-radius:8px}
-.row b{display:block;font-size:.9rem;font-weight:600}
-.row small{color:var(--muted);font-size:.78rem}
-.empty{text-align:center;color:var(--muted);padding:1.8rem 1rem;display:grid;gap:.4rem;justify-items:center}
-.empty .ei{width:42px;height:42px;border-radius:10px;background:var(--soft);color:#64748b;display:grid;place-items:center}
-.empty h3{color:var(--ink);font-size:.95rem;font-weight:600}
-.empty p{font-size:.85rem;max-width:34ch}
-
-.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;padding:.7rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.search{position:relative;flex:1;min-width:200px}
-.search .icon{position:absolute;inset-inline-start:.8rem;top:50%;translate:0 -50%;color:var(--muted)}
-.search input{padding-inline-start:2.4rem}
-.inp,.sel,.ta{width:100%;min-height:40px;padding:.5rem .8rem;border-radius:8px;border:1px solid #bfdcf3;background:#fff;transition:border-color .15s,box-shadow .15s}
-.inp:focus,.sel:focus,.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(17,96,212,.15)}
-.ta{min-height:80px;resize:vertical}
-.toolbar .sel{width:auto;min-width:150px}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{background:var(--soft);color:var(--muted);font-weight:600;font-size:.75rem;text-align:start;padding:.7rem 1rem;white-space:nowrap;border-bottom:1px solid var(--line);letter-spacing:.02em}
-td{padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#f8fafc}
-td .sub{display:block;color:var(--muted);font-size:.78rem}
-td.acts{white-space:nowrap}
-td.acts>div{display:flex;gap:.3rem}
-.trunc{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-
-.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .55rem;border-radius:6px;font-size:.74rem;font-weight:600;white-space:nowrap;border:1px solid transparent}
-.chip.green{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}
-.chip.amber{background:var(--amberbg);color:var(--amber);border-color:#fde68a}
-.chip.red{background:var(--redbg);color:var(--red);border-color:#fecaca}
-.chip.gray{background:var(--soft);color:#475569;border-color:var(--line)}
-.chip.indigo{background:var(--accent-bg);color:var(--accent-d);border-color:#bfdbfe}
-.chip.pink{background:var(--soft);color:#24497f;border-color:var(--line)}
-.chip.sky{background:var(--skybg);color:var(--sky);border-color:#bae6fd}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
-.lead{padding:1rem 1.1rem;display:grid;gap:.65rem}
-.lead.done{opacity:.7}
-.lead-top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
-.lead h3{font-size:.98rem;font-weight:600}
-.lead .msg{background:var(--bg);border-radius:8px;padding:.55rem .75rem;font-size:.84rem;color:var(--ink2)}
-.lead-acts{display:flex;gap:.35rem;flex-wrap:wrap}
-.pipe{display:flex;gap:.5rem;flex-wrap:wrap}
-.pipe .chip{font-size:.8rem;padding:.25rem .7rem}
-
-.todo{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border-radius:8px;background:#fff;border:1px solid var(--line)}
-.todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
-.todo label{flex:1;cursor:pointer}
-.todo.done label{text-decoration:line-through;color:var(--muted)}
-.todo small{color:var(--muted)}
-.todo small.late{color:var(--red);font-weight:600}
-
-.setting{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.field label{display:block;font-weight:500;font-size:.84rem;margin-bottom:.3rem;color:var(--ink2)}
-.field small{display:block;color:var(--muted);margin-top:.25rem;font-size:.76rem}
-
-dialog{border:0;padding:0;border-radius:12px;box-shadow:var(--shadow-lg);width:min(540px,calc(100vw - 1.5rem));max-height:calc(100vh - 2rem);background:#fff;color:var(--ink)}
+dialog{border:0;border-radius:12px;padding:0;width:min(500px,calc(100vw - 1.5rem));color:var(--ink);box-shadow:0 20px 40px -12px rgba(8,33,71,.35)}
 dialog::backdrop{background:rgba(8,33,71,.5)}
-.dlg{padding:1.4rem;display:grid;gap:1rem}
-.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.dlg-head h2{font-size:1.1rem;font-weight:600}
-.dlg form{display:grid;gap:.9rem}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.dlg-foot{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;padding-top:.3rem}
-.req{color:var(--red)}
+form{padding:1.2rem;display:grid;gap:.8rem}
+form h2{font-size:1.15rem}
+label,legend{font-weight:600;font-size:.9rem}
+label>.inp{margin-top:.25rem;font-weight:400;font-size:1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+fieldset{border:0;padding:0;margin:0}
+legend{padding:0;margin-bottom:.35rem}
+.checks{display:flex;flex-wrap:wrap;gap:.4rem}
+.check{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:8px;padding:.35rem .65rem;cursor:pointer;font-weight:500}
+.check input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.check:has(input:checked){background:var(--soft);border-color:var(--accent)}
+.foot{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
 
-.toasts{position:fixed;inset-block-end:1.2rem;inset-inline-start:1.2rem;z-index:200;display:grid;gap:.5rem;max-width:calc(100vw - 2.4rem)}
-.toast{display:flex;align-items:center;gap:.8rem;background:var(--ink);color:#fff;padding:.65rem .95rem;border-radius:8px;box-shadow:var(--shadow-lg);font-weight:500;font-size:.88rem;animation:ti .25s ease}
-.toast button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:6px;padding:.2rem .65rem;font-weight:600;cursor:pointer;min-height:28px}
-@keyframes ti{from{transform:translateY(12px);opacity:0}}
+.toast{position:fixed;bottom:1rem;inset-inline-start:1rem;max-width:calc(100vw - 2rem);background:var(--ink);color:#fff;border-radius:8px;padding:.7rem 1rem;font-weight:600;z-index:10}
 
-@media (max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid2e,.goal{grid-template-columns:1fr}}
-@media (max-width:1000px){
-  .app{grid-template-columns:1fr}
-  .side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:.5rem .7rem;gap:.5rem;z-index:50;overflow-x:auto}
-  .brand small,.side-foot .user{display:none}
-  .nav{display:flex;gap:.15rem}
-  .nav button{white-space:nowrap;width:auto;min-height:38px;padding:.3rem .7rem}
-  .nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--accent)}
-  .side-foot{margin:0 0 0 auto}
-  .main{padding:1.1rem 1rem 4rem}
+@media (max-width:720px){
+  .stats{grid-template-columns:1fr 1fr}
+  .client{grid-template-columns:1fr auto}
+  .who{grid-column:1/-1}
+  .price{align-self:center}
+  .pay{width:auto;min-width:130px}
+  .acts{grid-column:1/-1;justify-content:flex-start}
+  .two{grid-template-columns:1fr}
 }
-@media (max-width:560px){.kpis{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.top h1{font-size:1.25rem}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
-<symbol id="i-money" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
-<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6.5l1.5 1.5 2.5-3M3.5 12.5 5 14l2.5-3M3.5 18.5 5 20l2.5-3"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
-<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
-<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></symbol>
-<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
-<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 14v4M8 21h8M9 18h6"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-</defs>
-</svg>
-
-<!-- AUTH -->
 <div class="auth" id="auth">
   <div class="auth-card">
-    <img class="mark" src="brand/logo-icon.svg?v=2" alt="" width="56" height="56">
-    <div>
-      <h1>אזור מנהל</h1>
-      <p>הגישה מורשית לחשבון המערכת בלבד</p>
-    </div>
-    <div id="auth-loading" style="display:grid;gap:.6rem;justify-items:center" role="status">
-      <div class="spin" aria-hidden="true"></div><p>בודק הרשאות...</p>
-    </div>
-    <div id="auth-login" hidden style="width:100%;display:grid;gap:.8rem">
-      <button type="button" class="g-btn" id="google-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-        התחברות עם Google
-      </button>
-      <p id="auth-error" class="deny" role="alert" hidden></p>
-    </div>
-    <div id="auth-denied" hidden style="width:100%;display:grid;gap:.8rem">
-      <p class="deny" id="auth-denied-msg" role="alert"></p>
-      <button type="button" class="btn btn-block" data-act="logout">התנתקות וחיבור עם חשבון אחר</button>
-    </div>
+    <img src="brand/logo-icon.svg?v=2" alt="" width="56" height="56">
+    <h1>אזור מנהל</h1>
+    <p id="auth-msg" role="status">בודק הרשאות...</p>
+    <button type="button" class="btn btn-primary" id="login-btn" hidden>התחברות עם Google</button>
+    <button type="button" class="btn" id="switch-btn" hidden>התחברות עם חשבון אחר</button>
   </div>
 </div>
 
-<div class="app" id="app" hidden>
-  <aside class="side">
-    <div class="brand">
-      <img class="mark" src="brand/logo-icon.svg?v=2" alt="" width="40" height="40">
-      <span>NetVibe<span class="grad-text">Media</span><small>לוח בקרה</small></span>
-    </div>
-    <nav class="nav" aria-label="ניווט ראשי" id="nav">
-      <button type="button" data-tab="overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>סקירה</button>
-      <button type="button" data-tab="clients"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>לקוחות<span class="count" id="n-clients">0</span></button>
-      <button type="button" data-tab="payments"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg>תשלומים</button>
-      <button type="button" data-tab="leads"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg>פניות מהאתר<span class="count" id="n-leads">0</span></button>
-      <button type="button" data-tab="prospects"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>יעדי מכירה<span class="count" id="n-prospects">0</span></button>
-      <button type="button" data-tab="tasks"><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg>משימות ופתקים<span class="count" id="n-tasks">0</span></button>
-      <button type="button" data-tab="settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>הגדרות וגיבוי</button>
-    </nav>
-    <div class="side-foot">
-      <div class="user"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span class="ltr" id="user-email"></span></div>
-      <button type="button" class="btn btn-sm" data-act="logout"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>יציאה</button>
-    </div>
-  </aside>
+<div class="wrap" id="app" hidden>
+  <header>
+    <img src="brand/logo-icon.svg?v=2" alt="" width="36" height="36">
+    <h1>הלקוחות שלי</h1>
+    <button type="button" class="btn btn-primary" data-act="new">+ לקוח חדש</button>
+  </header>
 
-  <div class="main">
-    <header class="top">
-      <div><h1 id="page-title">סקירה</h1><p id="page-sub"></p></div>
-      <div class="top-actions">
-        <button type="button" class="btn btn-primary" data-act="new-client"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>לקוח חדש</button>
-        <button type="button" class="btn" data-act="new-payment"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg>רישום תשלום</button>
-        <button type="button" class="btn" data-act="new-prospect"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>יעד חדש</button>
-      </div>
-    </header>
+  <section class="stats" aria-label="סיכום">
+    <div class="stat"><span>לקוחות פעילים</span><b id="s-count">0</b></div>
+    <div class="stat"><span>סה״כ מנויים בחודש</span><b id="s-mrr">0 ₪</b></div>
+    <div class="stat"><span id="s-paid-label">נגבה החודש</span><b id="s-paid">0 ₪</b></div>
+    <div class="stat"><span>נשאר לגבות</span><b id="s-due">0 ₪</b></div>
+  </section>
 
-    <main id="main" tabindex="-1">
-
-      <!-- OVERVIEW -->
-      <section class="panel" id="tab-overview" aria-labelledby="page-title">
-        <div class="goal">
-          <div>
-            <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>יעד צמיחה</span>
-            <h2><b id="g-clients">0</b>/<span id="g-clients-goal">100</span> לקוחות – <b id="g-rev">0</b> ₪ / <span id="g-rev-goal">50,000</span> ₪ חודשי</h2>
-            <p>לקוחות פעילים והכנסה חודשית קבועה (מנויים) מול היעד שהגדרת.</p>
-          </div>
-          <div class="meter">
-            <div><div class="meter-row"><span>לקוחות פעילים</span><span class="num" id="g-clients-pct">0%</span></div><div class="bar"><i id="g-clients-bar"></i></div></div>
-            <div><div class="meter-row"><span>הכנסה חודשית קבועה</span><span class="num" id="g-rev-pct">0%</span></div><div class="bar"><i id="g-rev-bar"></i></div></div>
-          </div>
-        </div>
-
-        <div class="kpis">
-          <div class="card kpi"><div class="kpi-top">נגבה החודש<span class="kpi-ico c-green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></div><b class="num" id="k-month">0 ₪</b><small id="k-month-sub"></small></div>
-          <div class="card kpi"><div class="kpi-top">ממתין לגבייה החודש<span class="kpi-ico c-amber"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span></div><b class="num" id="k-pending">0 ₪</b><small id="k-pending-sub"></small></div>
-          <div class="card kpi"><div class="kpi-top">הכנסה חודשית קבועה<span class="kpi-ico c-indigo"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg></span></div><b class="num" id="k-mrr">0 ₪</b><small id="k-mrr-sub"></small></div>
-          <div class="card kpi"><div class="kpi-top">סה"כ נגבה עד היום<span class="kpi-ico c-pink"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg></span></div><b class="num" id="k-total">0 ₪</b><small id="k-total-sub"></small></div>
-        </div>
-
-        <div class="grid2">
-          <div class="card card-pad">
-            <div class="card-head"><div><h2>גבייה ב-6 החודשים האחרונים</h2><p>סכום התשלומים שנרשמו בכל חודש</p></div></div>
-            <div class="chart" id="chart" role="img" aria-label="גרף גבייה חודשית"></div>
-          </div>
-          <div class="card card-pad">
-            <div class="card-head"><div><h2>הכנסה קבועה לפי שירות</h2><p>מנויים פעילים בלבד</p></div></div>
-            <div class="hbar" id="by-service"></div>
-          </div>
-        </div>
-
-        <div class="grid2e">
-          <div class="card card-pad">
-            <div class="card-head"><h2>ממתינים לתשלום החודש</h2><button type="button" class="btn btn-sm" data-tab-go="clients">לכל הלקוחות</button></div>
-            <div class="list" id="ov-unpaid"></div>
-          </div>
-          <div class="card card-pad">
-            <div class="card-head"><h2>פניות חדשות מהאתר</h2><button type="button" class="btn btn-sm" data-tab-go="leads">לכל הפניות</button></div>
-            <div class="list" id="ov-leads"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CLIENTS -->
-      <section class="panel" id="tab-clients" hidden aria-labelledby="page-title">
-        <div class="toolbar">
-          <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="c-search" class="sr-only">חיפוש לקוח</label><input class="inp" id="c-search" type="search" placeholder="חיפוש לפי שם, עסק או טלפון"></div>
-          <label class="sr-only" for="c-status">סינון לפי סטטוס</label>
-          <select class="sel" id="c-status"><option value="">כל הסטטוסים</option><option value="ACTIVE">פעילים</option><option value="PENDING">בהקמה / בעבודה</option><option value="DONE">הושלמו</option><option value="PAUSED">מושהים</option><option value="CANCELLED">מבוטלים</option></select>
-          <label class="sr-only" for="c-service">סינון לפי שירות</label>
-          <select class="sel" id="c-service"><option value="">כל השירותים</option></select>
-        </div>
-        <div class="card"><div class="tbl-wrap"><table>
-          <thead><tr><th scope="col">לקוח</th><th scope="col">שירות</th><th scope="col">טלפון</th><th scope="col">מחיר</th><th scope="col">סטטוס</th><th scope="col">תשלום</th><th scope="col">הערות</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead>
-          <tbody id="clients-body"></tbody>
-        </table></div><div id="clients-empty" hidden></div></div>
-      </section>
-
-      <!-- PAYMENTS -->
-      <section class="panel" id="tab-payments" hidden aria-labelledby="page-title">
-        <div class="toolbar">
-          <label for="p-month" style="font-weight:700">חודש:</label>
-          <select class="sel" id="p-month"></select>
-          <div style="margin-inline-start:auto;font-weight:800" class="num">סה"כ בתקופה: <span id="p-sum" class="grad-text">0 ₪</span></div>
-        </div>
-        <div class="card"><div class="tbl-wrap"><table>
-          <thead><tr><th scope="col">תאריך</th><th scope="col">לקוח</th><th scope="col">סכום</th><th scope="col">עבור חודש</th><th scope="col">הערה</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead>
-          <tbody id="payments-body"></tbody>
-        </table></div><div id="payments-empty" hidden></div></div>
-      </section>
-
-      <!-- LEADS -->
-      <section class="panel" id="tab-leads" hidden aria-labelledby="page-title">
-        <div class="toolbar">
-          <label for="l-filter" style="font-weight:700">הצגה:</label>
-          <select class="sel" id="l-filter"><option value="new">חדשות</option><option value="done">טופלו</option><option value="all">הכול</option></select>
-          <button type="button" class="btn" data-act="refresh-leads" style="margin-inline-start:auto"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>רענון פניות</button>
-        </div>
-        <div class="cards" id="leads-grid"></div>
-        <div id="leads-empty" hidden></div>
-      </section>
-
-      <!-- PROSPECTS -->
-      <section class="panel" id="tab-prospects" hidden aria-labelledby="page-title">
-        <div class="pipe" id="pipe" aria-label="סיכום סטטוסים"></div>
-        <div class="card"><div class="tbl-wrap"><table>
-          <thead><tr><th scope="col">עסק</th><th scope="col">איש קשר</th><th scope="col">תחום</th><th scope="col">סטטוס</th><th scope="col">הערות</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead>
-          <tbody id="prospects-body"></tbody>
-        </table></div><div id="prospects-empty" hidden></div></div>
-      </section>
-
-      <!-- TASKS -->
-      <section class="panel" id="tab-tasks" hidden aria-labelledby="page-title">
-        <div class="grid2e">
-          <div class="card card-pad">
-            <div class="card-head"><div><h2>משימות ותזכורות</h2><p>מה צריך לעשות היום</p></div></div>
-            <form id="todo-form" style="display:grid;grid-template-columns:1fr auto auto;gap:.5rem;margin-bottom:1rem">
-              <label class="sr-only" for="todo-text">משימה חדשה</label>
-              <input class="inp" id="todo-text" required placeholder="משימה חדשה...">
-              <label class="sr-only" for="todo-due">תאריך יעד</label>
-              <input class="inp" id="todo-due" type="date" style="width:auto">
-              <button class="btn btn-primary" type="submit">הוספה</button>
-            </form>
-            <div class="list" id="todo-list"></div>
-          </div>
-          <div class="card card-pad" style="display:flex;flex-direction:column">
-            <div class="card-head"><div><h2>פנקס רשימות</h2><p>נשמר אוטומטית בזמן הקלדה</p></div><span class="chip green" id="notes-saved" hidden>נשמר</span></div>
-            <label class="sr-only" for="notes">פנקס רשימות</label>
-            <textarea class="ta" id="notes" style="flex:1;min-height:260px" placeholder="רעיונות, סיכומי שיחות, מחירים..."></textarea>
-          </div>
-        </div>
-      </section>
-
-      <!-- SETTINGS -->
-      <section class="panel" id="tab-settings" hidden aria-labelledby="page-title">
-        <div class="card card-pad">
-          <div class="card-head"><div><h2>יעדים</h2><p>משפיעים על הבאנר בדף הסקירה</p></div></div>
-          <div class="setting">
-            <div class="field"><label for="s-goal-clients">יעד לקוחות פעילים</label><input class="inp num" id="s-goal-clients" type="number" min="1"></div>
-            <div class="field"><label for="s-goal-rev">יעד הכנסה חודשית (₪)</label><input class="inp num" id="s-goal-rev" type="number" min="1"></div>
-          </div>
-        </div>
-        <div class="card card-pad">
-          <div class="card-head"><div><h2>מחירון (ברירות מחדל)</h2><p>המחיר שיוצע אוטומטית כשבוחרים שירות בלקוח חדש. אפשר לשנות מחיר ללקוח בודד.</p></div></div>
-          <div class="setting" id="s-prices"></div>
-        </div>
-        <div class="card card-pad">
-          <div class="card-head"><div><h2>גיבוי ושחזור</h2><p>הנתונים נשמרים בדפדפן הזה בלבד. מומלץ לייצא גיבוי באופן קבוע.</p></div></div>
-          <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn btn-primary" data-act="export"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>ייצוא גיבוי</button>
-            <button type="button" class="btn" data-act="import"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>שחזור מגיבוי</button>
-            <input type="file" id="import-file" accept="application/json,.json" hidden>
-            <span id="backup-info" style="color:var(--muted);font-size:.88rem"></span>
-          </div>
-        </div>
-        <div class="card card-pad">
-          <div class="card-head"><div><h2>אזור מסוכן</h2><p>מחיקת כל הנתונים המקומיים (לקוחות, תשלומים, יעדים ומשימות). לא ניתן לשחזר.</p></div></div>
-          <button type="button" class="btn btn-danger" data-act="wipe"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>מחיקת כל הנתונים</button>
-        </div>
-      </section>
-    </main>
+  <div class="filters">
+    <input class="inp" id="search" type="search" placeholder="חיפוש לקוח..." aria-label="חיפוש לקוח">
+    <button type="button" class="btn" data-filter="all" aria-pressed="true">כולם</button>
+    <button type="button" class="btn" data-filter="unpaid" aria-pressed="false">לא שילמו</button>
   </div>
+
+  <main class="list" id="list"></main>
+
+  <details id="leads" hidden>
+    <summary>פניות חדשות מהאתר (<span id="leads-count">0</span>)</summary>
+    <div id="leads-list"></div>
+  </details>
+
+  <footer>
+    <span>הנתונים נשמרים בדפדפן הזה בלבד</span>
+    <button type="button" class="btn btn-link" data-act="export">הורדת גיבוי</button>
+    <button type="button" class="btn btn-link" data-act="import">שחזור מגיבוי</button>
+    <button type="button" class="btn btn-link" data-act="logout">יציאה</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </footer>
 </div>
 
-<!-- DIALOGS -->
-<dialog id="dlg-client" aria-labelledby="dc-title">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="dc-title">לקוח חדש</h2><button type="button" class="btn btn-icon" data-close aria-label="סגירה"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <form id="form-client">
-      <input type="hidden" id="c-id">
-      <div class="f2">
-        <div class="field"><label for="c-name">שם הלקוח <span class="req" aria-hidden="true">*</span></label><input class="inp" id="c-name" required></div>
-        <div class="field"><label for="c-business">שם העסק <span class="req" aria-hidden="true">*</span></label><input class="inp" id="c-business" required></div>
-      </div>
-      <div class="f2">
-        <div class="field"><label for="c-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input class="inp" id="c-phone" type="tel" required dir="ltr" style="text-align:right"></div>
-        <div class="field"><label for="c-svc">שירות</label><select class="sel" id="c-svc"></select></div>
-      </div>
-      <div class="f2">
-        <div class="field"><label for="c-price">מחיר (₪) <span class="req" aria-hidden="true">*</span></label><input class="inp num" id="c-price" type="number" min="0" required></div>
-        <div class="field"><label for="c-billing">סוג חיוב</label><select class="sel" id="c-billing"><option value="MONTHLY">מנוי חודשי</option><option value="ONCE">חד-פעמי</option></select></div>
-      </div>
-      <div class="f2">
-        <div class="field"><label for="c-st">סטטוס</label><select class="sel" id="c-st"><option value="ACTIVE">פעיל</option><option value="PENDING">בהקמה / בעבודה</option><option value="DONE">הושלם</option><option value="PAUSED">מושהה</option><option value="CANCELLED">מבוטל</option></select></div>
-        <div class="field" id="c-paid-wrap"><label for="c-paid">תשלום ראשון</label><select class="sel" id="c-paid"><option value="no">טרם שולם</option><option value="yes">שולם עכשיו (רישום תשלום)</option></select></div>
-      </div>
-      <div class="field"><label for="c-notes">הערות</label><textarea class="ta" id="c-notes" rows="2"></textarea></div>
-      <div class="dlg-foot"><button type="button" class="btn" data-close>ביטול</button><button type="submit" class="btn btn-primary">שמירה</button></div>
-    </form>
-  </div>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="form">
+    <h2 id="dlg-title">לקוח חדש</h2>
+    <div class="two">
+      <label>שם העסק *<input class="inp" id="f-business" required></label>
+      <label>איש קשר<input class="inp" id="f-name"></label>
+    </div>
+    <div class="two">
+      <label>טלפון<input class="inp" id="f-phone" type="tel" dir="ltr" style="text-align:right"></label>
+      <label>תשלום (₪)<input class="inp" id="f-price" type="number" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <label>קישור לאתר שלו<input class="inp" id="f-site" dir="ltr" inputmode="url" placeholder="https://"></label>
+    <fieldset>
+      <legend>שירותים</legend>
+      <div class="checks" id="f-services"></div>
+    </fieldset>
+    <label>הערות<textarea class="inp" id="f-notes" rows="2"></textarea></label>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="f-once">תשלום חד-פעמי (לא חודשי)</label>
+      <label class="check"><input type="checkbox" id="f-active">לקוח פעיל</label>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn btn-danger" data-act="delete" id="f-delete">מחיקת לקוח</button>
+      <button type="button" class="btn" data-act="close">ביטול</button>
+      <button type="submit" class="btn btn-primary">שמירה</button>
+    </div>
+  </form>
 </dialog>
 
-<dialog id="dlg-payment" aria-labelledby="dp-title">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="dp-title">רישום תשלום</h2><button type="button" class="btn btn-icon" data-close aria-label="סגירה"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <form id="form-payment">
-      <div class="field"><label for="p-client">לקוח <span class="req" aria-hidden="true">*</span></label><select class="sel" id="p-client" required></select></div>
-      <div class="f2">
-        <div class="field"><label for="p-amount">סכום (₪) <span class="req" aria-hidden="true">*</span></label><input class="inp num" id="p-amount" type="number" min="1" required></div>
-        <div class="field"><label for="p-date">תאריך</label><input class="inp" id="p-date" type="date" required></div>
-      </div>
-      <div class="field"><label for="p-note">הערה</label><input class="inp" id="p-note" placeholder="אופציונלי"></div>
-      <div class="dlg-foot"><button type="button" class="btn" data-close>ביטול</button><button type="submit" class="btn btn-primary">רישום</button></div>
-    </form>
-  </div>
-</dialog>
-
-<dialog id="dlg-prospect" aria-labelledby="dpr-title">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="dpr-title">יעד מכירה חדש</h2><button type="button" class="btn btn-icon" data-close aria-label="סגירה"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <form id="form-prospect">
-      <input type="hidden" id="pr-id">
-      <div class="field"><label for="pr-business">שם העסק <span class="req" aria-hidden="true">*</span></label><input class="inp" id="pr-business" required></div>
-      <div class="f2">
-        <div class="field"><label for="pr-contact">איש קשר / טלפון</label><input class="inp" id="pr-contact"></div>
-        <div class="field"><label for="pr-niche">תחום</label><input class="inp" id="pr-niche"></div>
-      </div>
-      <div class="field"><label for="pr-status">סטטוס</label><select class="sel" id="pr-status"></select></div>
-      <div class="field"><label for="pr-notes">הערות</label><textarea class="ta" id="pr-notes" rows="2"></textarea></div>
-      <div class="dlg-foot"><button type="button" class="btn" data-close>ביטול</button><button type="submit" class="btn btn-primary">שמירה</button></div>
-    </form>
-  </div>
-</dialog>
-
-<dialog id="dlg-confirm" aria-labelledby="dcf-title">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="dcf-title">אישור</h2></div>
-    <p id="dcf-msg" style="color:var(--muted)"></p>
-    <div class="dlg-foot"><button type="button" class="btn" id="dcf-cancel">ביטול</button><button type="button" class="btn btn-primary" id="dcf-ok">אישור</button></div>
-  </div>
-</dialog>
-
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
-/* ================= STATE ================= */
+/* same storage key as the previous admin page, so existing clients and payments carry over.
+   fields this page does not show (prospects, tasks, notes) are kept untouched in storage. */
 const KEY='netvibe_admin_db_v2', OLD_KEY='netvibe_admin_db_v1';
-const SERVICES={
-  LANDING:{label:'דף נחיתה',price:500,billing:'MONTHLY',tone:'indigo'},
-  WEBSITE:{label:'אתר תדמית',price:700,billing:'MONTHLY',tone:'pink'},
-  VIDEO:{label:'סרטון פרסומת',price:250,billing:'ONCE',tone:'sky'},
-  VIDEO2:{label:'2 סרטוני פרסומת',price:400,billing:'ONCE',tone:'sky'},
-  CARD:{label:'כרטיס ביקור',price:50,billing:'ONCE',tone:'amber'},
-  LOGO:{label:'עיצוב לוגו',price:30,billing:'ONCE',tone:'pink'},
-  LOGO_ANIM:{label:'לוגו + אנימציה',price:50,billing:'ONCE',tone:'pink'},
-  DESIGN:{label:'פוסטר / באנר / פלאייר',price:30,billing:'ONCE',tone:'gray',legacy:true},
-  OTHER:{label:'אחר',price:0,billing:'ONCE',tone:'gray'}
-};
-const CLIENT_STATUS={ACTIVE:['פעיל','green'],PENDING:['בהקמה / בעבודה','amber'],DONE:['הושלם','sky'],PAUSED:['מושהה','gray'],CANCELLED:['מבוטל','red']};
-const PROSPECT_STATUS={NEW:['טרם יצרתי קשר','gray'],CONTACTED:['שוחחנו','sky'],OFFER_SENT:['נשלחה הצעה','indigo'],CLOSED:['נסגר בהצלחה','green'],REJECTED:['לא רלוונטי','red']};
+const SERVICES={LANDING:'דף נחיתה',WEBSITE:'אתר תדמית',VIDEO:'סרטון פרסומת',VIDEO2:'2 סרטוני פרסומת',CARD:'כרטיס ביקור',LOGO:'לוגו',LOGO_ANIM:'לוגו + אנימציה',DESIGN:'פוסטר / באנר',OTHER:'אחר'};
 const LEAD_SERVICE={landing:'LANDING',website:'WEBSITE',video:'VIDEO',video1:'VIDEO',video2:'VIDEO2',card:'CARD',logo:'LOGO',logoanim:'LOGO_ANIM',design:'DESIGN',other:'OTHER'};
 
-function defaults(){return{clients:[],payments:[],legacyCollected:0,leadMeta:{},prospects:[],reminders:[],notesText:'',lastBackup:null,
-  settings:{goalClients:100,goalRevenue:50000,prices:{LANDING:500,WEBSITE:700,VIDEO:250,VIDEO2:400,CARD:50,LOGO:30,LOGO_ANIM:50,DESIGN:30,OTHER:0},pv:3}}}
-let S=defaults();
-let LEADS=[]; const leadSources={};
+let S, broken=false, filter='all', LEADS=[], pendingLead=null;
+const leadSources={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const money=n=>(Number(n)||0).toLocaleString('he-IL')+' ₪';
-const mk=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fmtDate=s=>{if(!s)return '';const d=s instanceof Date?s:new Date(s);return isNaN(d)?'':d.toLocaleDateString('he-IL')};
-const monthLabel=k=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('he-IL',{month:'long',year:'numeric'})};
-const monthShort=k=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('he-IL',{month:'short'})};
-function waLink(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '#';if(d.startsWith('0'))d='972'+d.slice(1);else if(!d.startsWith('972'))d='972'+d;return 'https://wa.me/'+d}
-const telHref=p=>'tel:'+String(p||'').replace(/[^\d+]/g,'');
+const sum=(arr,f)=>arr.reduce((s,x)=>s+(Number(f(x))||0),0);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const thisMonth=()=>today().slice(0,7);
+function waLink(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('0'))d='972'+d.slice(1);else if(!d.startsWith('972'))d='972'+d;return 'https://wa.me/'+d}
+function siteUrl(s){
+  s=String(s||'').trim();if(!s)return '';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;
+  try{const u=new URL(s);return u.protocol==='http:'||u.protocol==='https:'?u.href:''}catch(e){return ''}
+}
 
+/* ---------- storage ---------- */
+function normalize(o){
+  o=o||{};
+  o.clients=Array.isArray(o.clients)?o.clients:[];
+  o.payments=Array.isArray(o.payments)?o.payments:[];
+  o.leadMeta=o.leadMeta||{};
+  o.clients.forEach(c=>{if(!Array.isArray(c.services))c.services=c.service?[c.service]:[]});
+  return o;
+}
+function migrateV1(o){
+  const payments=[];
+  const clients=(o.clients||[]).map(c=>{
+    const id=c.id||uid('c'),price=Number(c.price)||0;
+    if(c.paidThisMonth)payments.push({id:uid('p'),clientId:id,amount:price,date:today(),month:thisMonth(),note:''});
+    return{id,name:c.name||'',business:c.business||'',phone:c.phone||'',service:price===700?'WEBSITE':price===500?'LANDING':'OTHER',price,billing:'MONTHLY',status:c.status||'ACTIVE',notes:c.notes||''};
+  });
+  return Object.assign({},o,{clients,payments});
+}
 function load(){
+  broken=false;
   try{
-    const raw=localStorage.getItem(KEY);
-    if(raw){S=Object.assign(defaults(),JSON.parse(raw));S.settings=Object.assign(defaults().settings,S.settings||{});S.settings.prices=Object.assign(defaults().settings.prices,S.settings.prices||{});if((S.settings.pv||0)<3){S.settings.prices=defaults().settings.prices;S.settings.pv=3;save()}return}
-    const old=localStorage.getItem(OLD_KEY);
-    if(old)migrate(JSON.parse(old));
-  }catch(e){console.error('load failed',e)}
+    const raw=localStorage.getItem(KEY),old=!raw&&localStorage.getItem(OLD_KEY);
+    S=normalize(raw?JSON.parse(raw):old?migrateV1(JSON.parse(old)):{});
+  }catch(e){
+    console.error('load failed',e);broken=true;S=normalize({});
+  }
 }
-function migrate(o){
-  S=defaults();const cur=mk();let paidSum=0;
-  (o.clients||[]).forEach(c=>{
-    const price=Number(c.price)||0;
-    const service=price===700?'WEBSITE':price===500?'LANDING':'OTHER';
-    const id=c.id||uid('c');
-    S.clients.push({id,name:c.name||'',business:c.business||'',phone:c.phone||'',service,price,billing:'MONTHLY',status:c.status||'ACTIVE',notes:c.notes||'',createdAt:c.createdAt||new Date().toISOString()});
-    if(c.paidThisMonth){paidSum+=price;S.payments.push({id:uid('p'),clientId:id,amount:price,date:today(),month:cur,note:'הועבר מהמערכת הקודמת'})}
-  });
-  S.legacyCollected=Math.max(0,(Number(o.totalCollectedAllTime)||0)-paidSum);
-  S.prospects=(o.prospects||[]).map(p=>({...p,createdAt:p.createdAt||new Date().toISOString()}));
-  S.reminders=(o.reminders||[]).map(r=>({id:r.id||uid('r'),text:r.text,completed:!!r.completed,due:''}));
-  S.notesText=o.notesText||'';
-  save();
+function save(){
+  /* never overwrite stored data that could not be read */
+  if(broken){toast('השמירה חסומה: הנתונים השמורים לא נקראו. שחזרו מגיבוי.');return}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('השמירה נכשלה')}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('שמירה מקומית נכשלה – נסה לייצא גיבוי')}}
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)}
 
-/* ================= CALCS ================= */
-function paidFor(c,month){
-  const ps=S.payments.filter(p=>p.clientId===c.id);
-  return c.billing==='MONTHLY'?ps.find(p=>p.month===month):ps[0];
+/* ---------- logic ---------- */
+const isActive=c=>c.status!=='PAUSED'&&c.status!=='CANCELLED';
+const isOnce=c=>c.billing==='ONCE';
+/* monthly clients: a payment for the current month. one-time clients: any payment */
+const paymentsOf=c=>S.payments.filter(p=>p.clientId===c.id&&(isOnce(c)||p.month===thisMonth()));
+const isPaid=c=>paymentsOf(c).length>0;
+const owes=c=>isActive(c)&&Number(c.price)>0&&!isPaid(c);
+
+/* ---------- render ---------- */
+function render(){
+  const active=S.clients.filter(isActive);
+  $('s-count').textContent=active.length;
+  $('s-mrr').textContent=money(sum(active.filter(c=>!isOnce(c)),c=>c.price));
+  $('s-paid').textContent=money(sum(S.payments.filter(p=>p.month===thisMonth()),p=>p.amount));
+  $('s-paid-label').textContent='נגבה ב'+new Date().toLocaleDateString('he-IL',{month:'long'});
+  $('s-due').textContent=money(sum(S.clients.filter(owes),c=>c.price));
+
+  const q=$('search').value.trim().toLowerCase();
+  const rank=c=>!isActive(c)?2:owes(c)?0:1;
+  const rows=S.clients
+    .filter(c=>(filter==='all'||owes(c))&&(!q||[c.business,c.name,c.phone,c.site].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>rank(a)-rank(b)||String(a.business).localeCompare(String(b.business),'he'));
+
+  $('list').innerHTML=rows.map(c=>{
+    const paid=isPaid(c),site=siteUrl(c.site),wa=waLink(c.phone),id=esc(c.id);
+    const pay=Number(c.price)>0&&(isActive(c)||paid)
+      ?`<button type="button" class="btn pay ${paid?'yes':'no'}" data-act="pay" data-id="${id}" aria-pressed="${paid}" title="לחיצה משנה את הסטטוס">${paid?(isOnce(c)?'✓ שולם':'✓ שילם החודש'):'לא שילם'}</button>`
+      :'<span></span>';
+    return `<article class="client ${isActive(c)?'':'off'}">
+      <div class="who">
+        <h2>${esc(c.business||c.name)}</h2>
+        <small>${esc(c.business?c.name:'')}${c.phone?` ${c.name&&c.business?'·':''} <span class="ltr">${esc(c.phone)}</span>`:''}${isActive(c)?'':' · לא פעיל'}</small>
+        <div class="chips">${c.services.map(k=>`<span class="chip">${esc(SERVICES[k]||k)}</span>`).join('')}</div>
+        ${c.notes?`<div class="notes">${esc(c.notes)}</div>`:''}
+      </div>
+      <div class="price"><b>${money(c.price)}</b><small>${isOnce(c)?'חד-פעמי':'לחודש'}</small></div>
+      ${pay}
+      <div class="acts">
+        ${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">לאתר</a>`:''}
+        ${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">וואטסאפ</a>`:''}
+        <button type="button" class="btn" data-act="edit" data-id="${id}">עריכה</button>
+      </div>
+    </article>`;
+  }).join('')||`<div class="empty">${!S.clients.length?'אין עדיין לקוחות. לחצו על ״+ לקוח חדש״.':q?'לא נמצאו לקוחות.':'כולם שילמו 🎉'}</div>`;
+
+  renderLeads();
 }
-function calc(){
-  const cur=mk();
-  const active=S.clients.filter(c=>c.status==='ACTIVE');
-  const mrrClients=active.filter(c=>c.billing==='MONTHLY');
-  const mrr=mrrClients.reduce((s,c)=>s+(+c.price||0),0);
-  const collectedMonth=S.payments.filter(p=>p.month===cur).reduce((s,p)=>s+p.amount,0);
-  const total=S.payments.reduce((s,p)=>s+p.amount,0)+(+S.legacyCollected||0);
-  const owing=S.clients.filter(c=>{
-    if(c.status==='CANCELLED'||c.status==='PAUSED')return false;
-    if(c.billing==='MONTHLY')return c.status==='ACTIVE'&&!paidFor(c,cur);
-    return !paidFor(c,cur);
-  });
-  const pending=owing.reduce((s,c)=>s+(+c.price||0),0);
-  return{cur,active,mrr,mrrClients,collectedMonth,total,owing,pending};
-}
-
-/* ================= TOAST / CONFIRM ================= */
-function toast(msg,action){
-  const t=document.createElement('div');t.className='toast';
-  const s=document.createElement('span');s.textContent=msg;t.appendChild(s);
-  if(action){const b=document.createElement('button');b.type='button';b.textContent=action.label;b.onclick=()=>{action.fn();t.remove()};t.appendChild(b)}
-  $('toasts').appendChild(t);setTimeout(()=>t.remove(),action?6500:3200);
-}
-function ask(title,msg,ok='אישור'){
-  return new Promise(res=>{
-    const d=$('dlg-confirm');$('dcf-title').textContent=title;$('dcf-msg').textContent=msg;$('dcf-ok').textContent=ok;
-    const done=v=>{d.close();$('dcf-ok').onclick=$('dcf-cancel').onclick=null;res(v)};
-    $('dcf-ok').onclick=()=>done(true);$('dcf-cancel').onclick=()=>done(false);
-    d.addEventListener('cancel',()=>res(false),{once:true});
-    d.showModal();
-  });
-}
-
-/* ================= RENDER ================= */
-const TAB_META={
-  overview:['סקירה','תמונת מצב של העסק – לקוחות, גבייה ויעדים'],
-  clients:['לקוחות','ניהול לקוחות, מנויים וסטטוס תשלום'],
-  payments:['תשלומים','היסטוריית כל התשלומים שנרשמו'],
-  leads:['פניות מהאתר','לידים שהשאירו פרטים בטופס באתר'],
-  prospects:['יעדי מכירה','עסקים שתכננת לפנות אליהם'],
-  tasks:['משימות ופתקים','תזכורות ופנקס חופשי'],
-  settings:['הגדרות וגיבוי','יעדים, מחירון וגיבוי נתונים']
-};
-let curTab='overview';
-function switchTab(t){
-  curTab=t;
-  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='tab-'+t);
-  document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  $('page-title').textContent=TAB_META[t][0];$('page-sub').textContent=TAB_META[t][1];
-  document.title='NetVibeMedia | '+TAB_META[t][0];
-  if(t==='payments')renderPayments();
-  window.scrollTo({top:0});
-}
-function svcChip(k){const s=SERVICES[k]||SERVICES.OTHER;return `<span class="chip ${s.tone}">${esc(s.label)}</span>`}
-function stChip(map,k){const m=map[k]||['—','gray'];return `<span class="chip ${m[1]}">${esc(m[0])}</span>`}
-function emptyBox(icon,title,text,btn){return `<div class="empty"><span class="ei"><svg class="icon" aria-hidden="true"><use href="#i-${icon}"/></svg></span><h3>${esc(title)}</h3><p>${esc(text)}</p>${btn||''}</div>`}
-
-function renderAll(){renderOverview();renderClients();renderPayments();renderLeads();renderProspects();renderTasks();renderSettings();renderCounts()}
-
-function renderCounts(){
-  $('n-clients').textContent=S.clients.length;
-  $('n-leads').textContent=LEADS.filter(l=>!(S.leadMeta[l.key]||{}).handled&&!(S.leadMeta[l.key]||{}).hidden).length;
-  $('n-prospects').textContent=S.prospects.length;
-  $('n-tasks').textContent=S.reminders.filter(r=>!r.completed).length;
-}
-
-function renderOverview(){
-  const c=calc(),gc=+S.settings.goalClients||100,gr=+S.settings.goalRevenue||50000;
-  $('g-clients').textContent=c.active.length;$('g-clients-goal').textContent=gc.toLocaleString('he-IL');
-  $('g-rev').textContent=c.mrr.toLocaleString('he-IL');$('g-rev-goal').textContent=gr.toLocaleString('he-IL');
-  const pc=Math.min(100,Math.round(c.active.length/gc*100)),pr=Math.min(100,Math.round(c.mrr/gr*100));
-  $('g-clients-pct').textContent=pc+'%';$('g-clients-bar').style.width=pc+'%';
-  $('g-rev-pct').textContent=pr+'%';$('g-rev-bar').style.width=pr+'%';
-  $('k-month').textContent=money(c.collectedMonth);
-  $('k-month-sub').textContent=S.payments.filter(p=>p.month===c.cur).length+' תשלומים ב'+monthLabel(c.cur);
-  $('k-pending').textContent=money(c.pending);$('k-pending-sub').textContent=c.owing.length+' לקוחות שטרם שילמו';
-  $('k-mrr').textContent=money(c.mrr);$('k-mrr-sub').textContent=c.mrrClients.length+' מנויים פעילים';
-  $('k-total').textContent=money(c.total);$('k-total-sub').textContent='כל התשלומים שנרשמו';
-
-  // chart: last 6 months, oldest on the right (RTL)
-  const months=[];const d=new Date();d.setDate(1);
-  for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(mk(x))}
-  const vals=months.map(m=>S.payments.filter(p=>p.month===m).reduce((s,p)=>s+p.amount,0));
-  const max=Math.max(...vals,1);
-  let svg='<svg viewBox="0 0 600 230" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1160d4"/></linearGradient></defs>';
-  for(let g=0;g<=3;g++){const y=30+g*50;svg+=`<line x1="10" x2="590" y1="${y}" y2="${y}" stroke="#d5e8fa" stroke-dasharray="4 5"/>`}
-  months.forEach((m,i)=>{
-    const slot=580/6,x=590-(i+1)*slot+slot*.2,w=slot*.6,h=vals[i]?Math.max(6,vals[i]/max*150):0,y=180-h;
-    const isCur=m===c.cur;
-    if(h)svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${isCur?'url(#bg)':'#a9d8f8'}"/>`;
-    else svg+=`<rect x="${x}" y="176" width="${w}" height="4" rx="2" fill="#d5e8fa"/>`;
-    svg+=`<text x="${x+w/2}" y="${(h?y:176)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#143563">${vals[i]?vals[i].toLocaleString('he-IL'):''}</text>`;
-    svg+=`<text x="${x+w/2}" y="205" text-anchor="middle" font-size="13" font-weight="${isCur?800:500}" fill="${isCur?'#1160d4':'#44597a'}">${esc(monthShort(m))}</text>`;
-  });
-  svg+='</svg>';
-  $('chart').innerHTML=svg;
-  $('chart').setAttribute('aria-label','גבייה חודשית: '+months.map((m,i)=>monthShort(m)+' '+vals[i]+' שקלים').join(', '));
-
-  // by service
-  const by={};c.mrrClients.forEach(x=>{by[x.service]=by[x.service]||{sum:0,n:0};by[x.service].sum+=+x.price||0;by[x.service].n++});
-  const keys=Object.keys(by).sort((a,b)=>by[b].sum-by[a].sum);const tot=c.mrr||1;
-  $('by-service').innerHTML=keys.length?keys.map(k=>`<div class="hbar-row"><div class="l"><span>${esc((SERVICES[k]||SERVICES.OTHER).label)}</span><span class="num">${by[k].n} לקוחות · ${money(by[k].sum)}</span></div><div class="t"><i style="width:${Math.round(by[k].sum/tot*100)}%"></i></div></div>`).join(''):emptyBox('users','אין עדיין מנויים פעילים','הוסף לקוח עם מנוי חודשי כדי לראות פילוח.');
-
-  $('ov-unpaid').innerHTML=c.owing.length?c.owing.slice(0,5).map(x=>`<div class="row"><div><b>${esc(x.business)}</b><small>${esc((SERVICES[x.service]||SERVICES.OTHER).label)} · ${money(x.price)}</small></div><button type="button" class="btn btn-sm btn-green" data-act="pay" data-id="${esc(x.id)}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>שולם</button></div>`).join(''):emptyBox('check','הכול שולם','אין לקוחות שממתינים לתשלום החודש.');
-  const nl=LEADS.filter(l=>!(S.leadMeta[l.key]||{}).handled&&!(S.leadMeta[l.key]||{}).hidden).slice(0,4);
-  $('ov-leads').innerHTML=nl.length?nl.map(l=>`<div class="row"><div><b>${esc(l.name)}</b><small>${esc(l.serviceLabel||'')} ${esc(fmtDate(l.date))}</small></div><a class="btn btn-sm" href="${esc(telHref(l.phone))}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ltr">${esc(l.phone)}</span></a></div>`).join(''):emptyBox('inbox','אין פניות חדשות','פניות מהטופס באתר יופיעו כאן.');
-}
-
-function renderClients(){
-  const q=$('c-search').value.trim().toLowerCase(),st=$('c-status').value,sv=$('c-service').value,cur=mk();
-  const rows=S.clients.filter(c=>(!q||(c.name+' '+c.business+' '+c.phone).toLowerCase().includes(q))&&(!st||c.status===st)&&(!sv||c.service===sv));
-  $('clients-body').innerHTML=rows.map(c=>{
-    const p=paidFor(c,cur);
-    const pay=c.status==='CANCELLED'?'<span class="chip gray">—</span>':p?`<span class="chip green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${c.billing==='MONTHLY'?'שולם החודש':'שולם'}</span>`:`<button type="button" class="btn btn-sm btn-green" data-act="pay" data-id="${esc(c.id)}">סמן כשולם</button>`;
-    return `<tr><td><b>${esc(c.business)}</b><span class="sub">${esc(c.name)}</span></td><td>${svcChip(c.service)}</td>
-      <td><a class="ltr" href="${esc(telHref(c.phone))}">${esc(c.phone)}</a></td>
-      <td class="num"><b>${money(c.price)}</b><span class="sub">${c.billing==='MONTHLY'?'לחודש':'חד-פעמי'}</span></td>
-      <td>${stChip(CLIENT_STATUS,c.status)}</td><td>${pay}</td><td><div class="trunc" title="${esc(c.notes)}">${esc(c.notes||'—')}</div></td>
-      <td class="acts"><div>
-        <a class="btn btn-sm btn-icon" href="${esc(waLink(c.phone))}" target="_blank" rel="noopener" aria-label="וואטסאפ ל${esc(c.business)}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
-        <button type="button" class="btn btn-sm btn-icon" data-act="edit-client" data-id="${esc(c.id)}" aria-label="עריכת ${esc(c.business)}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
-        <button type="button" class="btn btn-sm btn-icon btn-danger" data-act="del-client" data-id="${esc(c.id)}" aria-label="מחיקת ${esc(c.business)}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
-      </div></td></tr>`;
-  }).join('');
-  const em=$('clients-empty');
-  if(!rows.length){em.hidden=false;em.innerHTML=S.clients.length?emptyBox('search','לא נמצאו לקוחות','נסה לשנות את החיפוש או הסינון.'):emptyBox('users','אין לקוחות עדיין','הוסף את הלקוח הראשון שלך או המר פנייה מהאתר.','<button type="button" class="btn btn-primary" data-act="new-client">הוספת לקוח</button>')}else em.hidden=true;
-}
-
-function monthOptions(){
-  const set=new Set([mk()]);S.payments.forEach(p=>set.add(p.month));
-  return ['all',...[...set].sort().reverse()];
-}
-function renderPayments(){
-  const sel=$('p-month'),keep=sel.value||mk();
-  sel.innerHTML=monthOptions().map(m=>`<option value="${m}">${m==='all'?'כל התקופות':monthLabel(m)}</option>`).join('');
-  sel.value=[...sel.options].some(o=>o.value===keep)?keep:mk();
-  const m=sel.value;
-  const list=S.payments.filter(p=>m==='all'||p.month===m).sort((a,b)=>b.date.localeCompare(a.date));
-  $('p-sum').textContent=money(list.reduce((s,p)=>s+p.amount,0)+(m==='all'?(+S.legacyCollected||0):0));
-  $('payments-body').innerHTML=list.map(p=>{
-    const c=S.clients.find(x=>x.id===p.clientId);
-    return `<tr><td class="num">${esc(fmtDate(p.date))}</td><td>${c?`<b>${esc(c.business)}</b><span class="sub">${esc(c.name)}</span>`:'<span style="color:var(--muted)">לקוח שנמחק</span>'}</td><td class="num"><b>${money(p.amount)}</b></td><td>${esc(monthLabel(p.month))}</td><td><div class="trunc">${esc(p.note||'—')}</div></td>
-      <td class="acts"><button type="button" class="btn btn-sm btn-icon btn-danger" data-act="del-payment" data-id="${esc(p.id)}" aria-label="ביטול תשלום"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button></td></tr>`;
-  }).join('');
-  const em=$('payments-empty');
-  if(!list.length){em.hidden=false;em.innerHTML=emptyBox('money','אין תשלומים','תשלומים שתסמן או תרשום יופיעו כאן.','<button type="button" class="btn btn-primary" data-act="new-payment">רישום תשלום</button>')}else em.hidden=true;
-}
-
 function renderLeads(){
-  const f=$('l-filter').value;
-  const list=LEADS.filter(l=>{const m=S.leadMeta[l.key]||{};if(m.hidden)return false;return f==='all'||(f==='new'?!m.handled:!!m.handled)});
-  $('leads-grid').innerHTML=list.map(l=>{
-    const m=S.leadMeta[l.key]||{};
-    return `<article class="card lead ${m.handled?'done':''}">
-      <div class="lead-top"><div><h3>${esc(l.name)}</h3><a class="ltr num" href="${esc(telHref(l.phone))}">${esc(l.phone)}</a></div><span class="chip ${m.handled?'green':'amber'}">${m.handled?'טופל':'חדש'}</span></div>
-      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">${l.service?svcChip(LEAD_SERVICE[l.service]||'OTHER'):''}<small style="color:var(--muted)">${esc(fmtDate(l.date))}</small></div>
-      ${l.message?`<div class="msg">${esc(l.message)}</div>`:''}
-      <div class="lead-acts">
-        <a class="btn btn-sm" href="${esc(telHref(l.phone))}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>חיוג</a>
-        <a class="btn btn-sm btn-green" href="${esc(waLink(l.phone))}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>וואטסאפ</a>
-        <button type="button" class="btn btn-sm btn-primary" data-act="lead-client" data-key="${esc(l.key)}">הפוך ללקוח</button>
-        <button type="button" class="btn btn-sm" data-act="lead-toggle" data-key="${esc(l.key)}">${m.handled?'החזר לחדשות':'סמן כטופל'}</button>
-        <button type="button" class="btn btn-sm btn-icon btn-danger" data-act="lead-hide" data-key="${esc(l.key)}" aria-label="הסתרת פנייה"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
-      </div></article>`;
+  const list=LEADS.filter(l=>{const m=S.leadMeta[l.key]||{};return !m.handled&&!m.hidden});
+  $('leads').hidden=!list.length;
+  $('leads-count').textContent=list.length;
+  $('leads-list').innerHTML=list.map(l=>{
+    const key=esc(l.key),wa=waLink(l.phone);
+    return `<div class="lead"><div><b>${esc(l.name)}</b> <span class="ltr">${esc(l.phone)}</span>
+      <small>${esc([l.date?l.date.toLocaleDateString('he-IL'):'',l.serviceLabel,l.message].filter(Boolean).join(' · '))}</small></div>
+      ${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">וואטסאפ</a>`:''}
+      <button type="button" class="btn" data-act="lead-add" data-id="${key}">הוספה כלקוח</button>
+      <button type="button" class="btn" data-act="lead-done" data-id="${key}">טופל</button></div>`;
   }).join('');
-  const em=$('leads-empty');
-  if(!list.length){em.hidden=false;em.innerHTML=`<div class="card">${emptyBox('inbox',f==='new'?'אין פניות חדשות':'אין פניות להצגה','כשגולשים ישאירו פרטים בטופס באתר, הפניות יופיעו כאן בזמן אמת.')}</div>`}else em.hidden=true;
 }
 
-function renderProspects(){
-  const counts={};S.prospects.forEach(p=>counts[p.status]=(counts[p.status]||0)+1);
-  $('pipe').innerHTML=Object.keys(PROSPECT_STATUS).map(k=>`<span class="chip ${PROSPECT_STATUS[k][1]}">${PROSPECT_STATUS[k][0]}: ${counts[k]||0}</span>`).join('');
-  $('prospects-body').innerHTML=S.prospects.map(p=>{
-    const phone=(p.contact||'').match(/[\d\-\s]{9,}/);const ph=phone?phone[0].trim():'';
-    return `<tr><td><b>${esc(p.business)}</b></td><td>${esc(p.contact||'—')}</td><td>${p.niche?`<span class="chip pink">${esc(p.niche)}</span>`:'—'}</td>
-      <td><label class="sr-only" for="ps-${esc(p.id)}">סטטוס ${esc(p.business)}</label><select class="sel" id="ps-${esc(p.id)}" data-act="prospect-status" data-id="${esc(p.id)}" style="min-width:150px">${Object.keys(PROSPECT_STATUS).map(k=>`<option value="${k}" ${k===p.status?'selected':''}>${PROSPECT_STATUS[k][0]}</option>`).join('')}</select></td>
-      <td><div class="trunc" title="${esc(p.notes)}">${esc(p.notes||'—')}</div></td>
-      <td class="acts"><div>${ph?`<a class="btn btn-sm btn-icon" href="${esc(waLink(ph))}" target="_blank" rel="noopener" aria-label="וואטסאפ ל${esc(p.business)}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>`:''}
-        <button type="button" class="btn btn-sm btn-icon" data-act="edit-prospect" data-id="${esc(p.id)}" aria-label="עריכת ${esc(p.business)}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
-        <button type="button" class="btn btn-sm btn-icon btn-danger" data-act="del-prospect" data-id="${esc(p.id)}" aria-label="מחיקת ${esc(p.business)}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></div></td></tr>`;
-  }).join('');
-  const em=$('prospects-empty');
-  if(!S.prospects.length){em.hidden=false;em.innerHTML=emptyBox('target','הרשימה ריקה','רשום עסקים מקומיים שתרצה להציע להם דף נחיתה או אתר.','<button type="button" class="btn btn-primary" data-act="new-prospect">הוספת יעד</button>')}else em.hidden=true;
-}
-
-function renderTasks(){
-  const list=[...S.reminders].sort((a,b)=>(a.completed-b.completed)||String(a.due||'9').localeCompare(String(b.due||'9')));
-  $('todo-list').innerHTML=list.length?list.map(r=>{
-    const late=r.due&&!r.completed&&r.due<today();
-    return `<div class="todo ${r.completed?'done':''}"><input type="checkbox" id="t-${esc(r.id)}" data-act="todo-toggle" data-id="${esc(r.id)}" ${r.completed?'checked':''}><label for="t-${esc(r.id)}">${esc(r.text)}${r.due?` <small class="${late?'late':''}">· ${esc(fmtDate(r.due))}${late?' (באיחור)':''}</small>`:''}</label>
-      <button type="button" class="btn btn-sm btn-icon" data-act="todo-del" data-id="${esc(r.id)}" aria-label="מחיקת משימה"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>`;
-  }).join(''):emptyBox('tasks','אין משימות','הוסף משימה חדשה למעלה.');
-  const ta=$('notes');if(document.activeElement!==ta)ta.value=S.notesText||'';
-}
-
-function renderSettings(){
-  $('s-goal-clients').value=S.settings.goalClients;$('s-goal-rev').value=S.settings.goalRevenue;
-  $('s-prices').innerHTML=Object.keys(SERVICES).filter(k=>k!=='OTHER'&&!SERVICES[k].legacy).map(k=>`<div class="field"><label for="sp-${k}">${esc(SERVICES[k].label)} (₪)</label><input class="inp num" id="sp-${k}" data-price="${k}" type="number" min="0" value="${+S.settings.prices[k]||0}">${SERVICES[k].hint?`<small>${esc(SERVICES[k].hint)}</small>`:SERVICES[k].billing==='MONTHLY'?'<small>לחודש</small>':'<small>חד-פעמי</small>'}</div>`).join('');
-  $('backup-info').textContent=S.lastBackup?'גיבוי אחרון: '+new Date(S.lastBackup).toLocaleString('he-IL'):'טרם בוצע גיבוי';
-}
-
-/* ================= DIALOGS ================= */
-function fillServiceSelects(){
-  const opts=Object.keys(SERVICES).filter(k=>!SERVICES[k].legacy).map(k=>`<option value="${k}">${esc(SERVICES[k].label)}</option>`).join('');
-  $('c-svc').innerHTML=opts;
-  $('c-service').innerHTML='<option value="">כל השירותים</option>'+opts;
-  $('pr-status').innerHTML=Object.keys(PROSPECT_STATUS).map(k=>`<option value="${k}">${PROSPECT_STATUS[k][0]}</option>`).join('');
-}
-let pendingLeadKey=null;
+/* ---------- client dialog ---------- */
+let editId=null;
 function openClient(c,prefill){
-  pendingLeadKey=prefill&&prefill.leadKey||null;
-  const isNew=!c;const d=c||{service:(prefill&&prefill.service)||'LANDING'};
-  $('dc-title').textContent=isNew?'לקוח חדש':'עריכת לקוח';
-  $('c-id').value=c?c.id:'';
-  $('c-name').value=c?c.name:(prefill&&prefill.name)||'';
-  $('c-business').value=c?c.business:(prefill&&prefill.business)||'';
-  $('c-phone').value=c?c.phone:(prefill&&prefill.phone)||'';
-  $('c-svc').value=d.service;
-  $('c-price').value=c?c.price:S.settings.prices[d.service]||0;
-  $('c-billing').value=c?c.billing:SERVICES[d.service].billing;
-  $('c-st').value=c?c.status:'ACTIVE';
-  $('c-paid').value='no';$('c-paid-wrap').hidden=!isNew;
-  $('c-notes').value=c?c.notes:(prefill&&prefill.notes)||'';
-  $('dlg-client').showModal();$('c-name').focus();
+  editId=c?c.id:null;pendingLead=prefill?prefill.key:null;
+  const d=c||Object.assign({business:'',name:'',phone:'',price:'',site:'',services:[],notes:'',billing:'MONTHLY',status:'ACTIVE'},prefill);
+  $('dlg-title').textContent=c?'עריכת לקוח':'לקוח חדש';
+  $('f-business').value=d.business||(c?d.name:'')||'';
+  $('f-name').value=d.name||'';
+  $('f-phone').value=d.phone||'';
+  $('f-price').value=d.price??'';
+  $('f-site').value=d.site||'';
+  $('f-notes').value=d.notes||'';
+  $('f-once').checked=d.billing==='ONCE';
+  $('f-active').checked=isActive(d);
+  $('f-services').innerHTML=Object.keys(SERVICES).map(k=>`<label class="check"><input type="checkbox" value="${k}" ${d.services.includes(k)?'checked':''}>${esc(SERVICES[k])}</label>`).join('');
+  $('f-delete').hidden=!c;
+  $('dlg').showModal();$('f-business').focus();
 }
-function openPayment(clientId){
-  const cs=S.clients.filter(c=>c.status!=='CANCELLED');
-  if(!cs.length){toast('הוסף לקוח לפני רישום תשלום');return}
-  $('p-client').innerHTML=cs.map(c=>`<option value="${esc(c.id)}">${esc(c.business)} – ${esc(c.name)}</option>`).join('');
-  if(clientId)$('p-client').value=clientId;
-  const c=S.clients.find(x=>x.id===$('p-client').value);
-  $('p-amount').value=c?c.price:'';$('p-date').value=today();$('p-note').value='';
-  $('dlg-payment').showModal();$('p-amount').focus();
-}
-function openProspect(p){
-  $('dpr-title').textContent=p?'עריכת יעד':'יעד מכירה חדש';
-  $('pr-id').value=p?p.id:'';$('pr-business').value=p?p.business:'';$('pr-contact').value=p?p.contact:'';
-  $('pr-niche').value=p?p.niche:'';$('pr-status').value=p?p.status:'NEW';$('pr-notes').value=p?p.notes:'';
-  $('dlg-prospect').showModal();$('pr-business').focus();
-}
-document.querySelectorAll('dialog').forEach(d=>{
-  d.addEventListener('click',e=>{if(e.target===d&&d.id!=='dlg-confirm')d.close()});
-  d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const rawSite=$('f-site').value.trim(),site=siteUrl(rawSite);
+  if(rawSite&&!site){alert('הקישור לאתר לא תקין');$('f-site').focus();return}
+  const old=S.clients.find(c=>c.id===editId),on=$('f-active').checked;
+  const services=[...$('f-services').querySelectorAll('input:checked')].map(i=>i.value);
+  const data={
+    business:$('f-business').value.trim(),name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),
+    price:Math.max(0,Number($('f-price').value)||0),site,services,service:services[0]||'OTHER',
+    notes:$('f-notes').value.trim(),billing:$('f-once').checked?'ONCE':'MONTHLY',
+    status:old&&isActive(old)===on?old.status:on?'ACTIVE':'PAUSED'
+  };
+  if(old)Object.assign(old,data);
+  else S.clients.push(Object.assign({id:uid('c'),createdAt:new Date().toISOString()},data));
+  if(pendingLead)S.leadMeta[pendingLead]=Object.assign({},S.leadMeta[pendingLead],{handled:true});
+  save();render();$('dlg').close();
 });
 
-/* ================= ACTIONS ================= */
-function addPayment(clientId,amount,date,note,month){
-  const p={id:uid('p'),clientId,amount:+amount,date,month:month||date.slice(0,7),note:note||''};
-  S.payments.push(p);return p;
+/* ---------- actions ---------- */
+function togglePaid(c){
+  const found=paymentsOf(c),name=c.business||c.name;
+  if(found.length){
+    if(!confirm(`לסמן ש${name} לא שילם? רישום התשלום (${money(sum(found,p=>p.amount))}) יימחק.`))return;
+    const ids=new Set(found.map(p=>p.id));
+    S.payments=S.payments.filter(p=>!ids.has(p.id));
+  }else{
+    S.payments.push({id:uid('p'),clientId:c.id,amount:Number(c.price)||0,date:today(),month:thisMonth(),note:''});
+    toast(`נרשם תשלום מ${name}`);
+  }
+  save();render();
 }
-function markPaid(id){
-  const c=S.clients.find(x=>x.id===id);if(!c)return;
-  const p=addPayment(id,c.price,today(),'');
-  save();renderAll();
-  toast(`נרשם תשלום של ${money(c.price)} מ${c.business}`,{label:'ביטול',fn:()=>{S.payments=S.payments.filter(x=>x.id!==p.id);save();renderAll()}});
-}
-
-document.addEventListener('click',async e=>{
-  const tabBtn=e.target.closest('[data-tab]');if(tabBtn){switchTab(tabBtn.dataset.tab);return}
-  const go=e.target.closest('[data-tab-go]');if(go){switchTab(go.dataset.tabGo);return}
-  const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT'||el.type==='checkbox')return;
-  const id=el.dataset.id,key=el.dataset.key;
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-filter]');
+  if(f){filter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===f));render();return}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const id=el.dataset.id,c=S.clients.find(x=>x.id===id);
   switch(el.dataset.act){
-    case 'new-client':openClient();break;
-    case 'new-payment':openPayment();break;
-    case 'new-prospect':openProspect();break;
-    case 'edit-client':openClient(S.clients.find(c=>c.id===id));break;
-    case 'del-client':{
-      const c=S.clients.find(x=>x.id===id);if(!c)break;
-      if(await ask('מחיקת לקוח',`למחוק את ${c.business}? התשלומים שנרשמו ישמרו בהיסטוריה.`,'מחיקה')){S.clients=S.clients.filter(x=>x.id!==id);save();renderAll();toast('הלקוח נמחק')}
+    case 'new':openClient();break;
+    case 'edit':if(c)openClient(c);break;
+    case 'pay':if(c)togglePaid(c);break;
+    case 'close':$('dlg').close();break;
+    case 'delete':{
+      const t=S.clients.find(x=>x.id===editId);
+      if(t&&confirm(`למחוק את ${t.business||t.name}?`)){S.clients=S.clients.filter(x=>x!==t);save();render();$('dlg').close()}
       break}
-    case 'pay':markPaid(id);break;
-    case 'del-payment':{
-      const p=S.payments.find(x=>x.id===id);if(!p)break;
-      if(await ask('ביטול תשלום',`לבטל תשלום של ${money(p.amount)}?`,'ביטול תשלום')){S.payments=S.payments.filter(x=>x.id!==id);save();renderAll();toast('התשלום בוטל')}
+    case 'lead-add':{
+      const l=LEADS.find(x=>x.key===id);if(!l)break;
+      const k=LEAD_SERVICE[l.service];
+      openClient(null,{key:l.key,name:l.name,phone:l.phone,services:k?[k]:[],notes:l.message||''});
       break}
-    case 'edit-prospect':openProspect(S.prospects.find(p=>p.id===id));break;
-    case 'del-prospect':{
-      const p=S.prospects.find(x=>x.id===id);if(!p)break;
-      if(await ask('מחיקת יעד',`למחוק את ${p.business} מהרשימה?`,'מחיקה')){S.prospects=S.prospects.filter(x=>x.id!==id);save();renderAll()}
+    case 'lead-done':S.leadMeta[id]=Object.assign({},S.leadMeta[id],{handled:true});save();render();break;
+    case 'export':{
+      if(broken){toast('אין נתונים תקינים לגיבוי');break}
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+      a.download='netvibe-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
       break}
-    case 'lead-client':{
-      const l=LEADS.find(x=>x.key===key);if(!l)break;
-      openClient(null,{leadKey:key,name:l.name,business:'',phone:l.phone,service:LEAD_SERVICE[l.service]||'LANDING',notes:`הומר מפנייה באתר (${fmtDate(l.date)})${l.message?' – '+l.message:''}`});
-      break}
-    case 'lead-toggle':{S.leadMeta[key]=Object.assign({},S.leadMeta[key],{handled:!(S.leadMeta[key]||{}).handled});save();renderAll();break}
-    case 'lead-hide':{
-      if(await ask('הסתרת פנייה','הפנייה תוסתר מהרשימה (היא נשארת במסד הנתונים).','הסתרה')){S.leadMeta[key]=Object.assign({},S.leadMeta[key],{hidden:true});save();renderAll()}
-      break}
-    case 'todo-del':S.reminders=S.reminders.filter(r=>r.id!==id);save();renderAll();break;
-    case 'refresh-leads':if(window.nvRefreshLeads)window.nvRefreshLeads();break;
-    case 'logout':if(window.nvLogout)window.nvLogout();break;
-    case 'export':exportData();break;
     case 'import':$('import-file').click();break;
-    case 'wipe':{
-      if(await ask('מחיקת כל הנתונים','פעולה זו תמחק לצמיתות את כל הלקוחות, התשלומים, היעדים והמשימות מהדפדפן הזה. מומלץ לייצא גיבוי קודם.','מחיקה')&&await ask('בטוח?','זו הזדמנות אחרונה לעצור.','כן, למחוק הכול')){S=defaults();save();renderAll();toast('כל הנתונים נמחקו')}
-      break}
+    case 'logout':if(window.nvLogout)window.nvLogout();break;
   }
 });
-document.addEventListener('change',e=>{
-  const el=e.target;
-  if(el.dataset&&el.dataset.act==='prospect-status'){const p=S.prospects.find(x=>x.id===el.dataset.id);if(p){p.status=el.value;save();renderAll()}}
-  if(el.dataset&&el.dataset.act==='todo-toggle'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.completed=el.checked;save();renderAll()}}
-  if(el.dataset&&el.dataset.price){S.settings.prices[el.dataset.price]=Math.max(0,+el.value||0);save();toast('המחירון עודכן')}
-  if(el.id==='l-filter')renderLeads();
-  if(el.id==='p-month')renderPayments();
-  if(el.id==='c-status'||el.id==='c-service')renderClients();
-  if(el.id==='p-client'){const c=S.clients.find(x=>x.id===el.value);if(c)$('p-amount').value=c.price}
-  if(el.id==='c-svc'){const s=SERVICES[el.value];$('c-price').value=S.settings.prices[el.value]||0;$('c-billing').value=s.billing}
-});
-$('c-search').addEventListener('input',renderClients);
-
-$('form-client').addEventListener('submit',e=>{
-  e.preventDefault();
-  const id=$('c-id').value;
-  const data={name:$('c-name').value.trim(),business:$('c-business').value.trim(),phone:$('c-phone').value.trim(),service:$('c-svc').value,price:+$('c-price').value||0,billing:$('c-billing').value,status:$('c-st').value,notes:$('c-notes').value.trim()};
-  if(id){const i=S.clients.findIndex(c=>c.id===id);if(i>-1)S.clients[i]=Object.assign({},S.clients[i],data)}
-  else{
-    const c=Object.assign({id:uid('c'),createdAt:new Date().toISOString()},data);S.clients.unshift(c);
-    if($('c-paid').value==='yes')addPayment(c.id,c.price,today(),'תשלום ראשון');
-    if(pendingLeadKey){S.leadMeta[pendingLeadKey]=Object.assign({},S.leadMeta[pendingLeadKey],{handled:true});pendingLeadKey=null}
-  }
-  save();renderAll();$('dlg-client').close();toast(id?'הלקוח עודכן':'הלקוח נוסף');
-});
-$('form-payment').addEventListener('submit',e=>{
-  e.preventDefault();
-  addPayment($('p-client').value,$('p-amount').value,$('p-date').value,$('p-note').value.trim());
-  save();renderAll();$('dlg-payment').close();toast('התשלום נרשם');
-});
-$('form-prospect').addEventListener('submit',e=>{
-  e.preventDefault();
-  const id=$('pr-id').value;
-  const data={business:$('pr-business').value.trim(),contact:$('pr-contact').value.trim(),niche:$('pr-niche').value.trim(),status:$('pr-status').value,notes:$('pr-notes').value.trim()};
-  if(id){const i=S.prospects.findIndex(p=>p.id===id);if(i>-1)S.prospects[i]=Object.assign({},S.prospects[i],data)}
-  else S.prospects.unshift(Object.assign({id:uid('pr'),createdAt:new Date().toISOString()},data));
-  save();renderAll();$('dlg-prospect').close();toast(id?'היעד עודכן':'היעד נוסף');
-});
-$('todo-form').addEventListener('submit',e=>{
-  e.preventDefault();const t=$('todo-text').value.trim();if(!t)return;
-  S.reminders.unshift({id:uid('r'),text:t,completed:false,due:$('todo-due').value});
-  $('todo-text').value='';$('todo-due').value='';save();renderAll();
-});
-let nt;$('notes').addEventListener('input',()=>{
-  S.notesText=$('notes').value;save();const i=$('notes-saved');i.hidden=false;clearTimeout(nt);nt=setTimeout(()=>i.hidden=true,1200);
-});
-$('s-goal-clients').addEventListener('change',e=>{S.settings.goalClients=Math.max(1,+e.target.value||100);save();renderOverview();toast('היעד עודכן')});
-$('s-goal-rev').addEventListener('change',e=>{S.settings.goalRevenue=Math.max(1,+e.target.value||50000);save();renderOverview();toast('היעד עודכן')});
-
-/* backup */
-function exportData(){
-  S.lastBackup=new Date().toISOString();save();
-  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='netvibe-backup-'+today()+'.json';
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  renderSettings();toast('הגיבוי יורד למחשב');
-}
 $('import-file').addEventListener('change',async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const file=e.target.files[0];e.target.value='';if(!file)return;
   try{
-    const o=JSON.parse(await f.text());
-    if(!o||!Array.isArray(o.clients)||!Array.isArray(o.payments))throw new Error('bad');
-    if(await ask('שחזור מגיבוי',`לשחזר ${o.clients.length} לקוחות ו-${o.payments.length} תשלומים? הנתונים הנוכחיים יוחלפו.`,'שחזור')){
-      S=Object.assign(defaults(),o);S.settings=Object.assign(defaults().settings,o.settings||{});S.settings.prices=Object.assign(defaults().settings.prices,(o.settings||{}).prices||{});
-      save();renderAll();toast('הנתונים שוחזרו');
-    }
+    const o=JSON.parse(await file.text());
+    if(!o||!Array.isArray(o.clients)||!Array.isArray(o.payments))throw new Error('bad backup');
+    if(!confirm(`לשחזר ${o.clients.length} לקוחות? הנתונים הנוכחיים יוחלפו.`))return;
+    S=normalize(o);broken=false;save();render();toast('הנתונים שוחזרו');
   }catch(err){toast('הקובץ אינו גיבוי תקין')}
 });
+$('search').addEventListener('input',render);
+window.addEventListener('storage',()=>{load();render()});
+/* refresh paid status if the tab stays open into a new month */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
-/* ===== bridge for Firebase module ===== */
-window.nvSetLeads=function(source,arr){
+/* ---------- bridge for the Firebase module ---------- */
+window.nvSetLeads=(source,arr)=>{
   leadSources[source]=arr;
-  LEADS=[].concat(...Object.values(leadSources)).sort((a,b)=>(b.date?b.date.getTime():0)-(a.date?a.date.getTime():0));
-  renderCounts();renderOverview();renderLeads();
-};
-window.nvShowApp=function(email){
-  $('auth').hidden=true;$('app').hidden=false;$('user-email').textContent=email||'';
+  LEADS=Object.values(leadSources).flat().sort((a,b)=>(b.date||0)-(a.date||0));
+  renderLeads();
 };
 
-/* ===== init ===== */
-load();fillServiceSelects();renderAll();switchTab('overview');
+load();render();
+if(broken)toast('לא ניתן לקרוא את הנתונים השמורים');
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot, query, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 const firebaseConfig={apiKey:"AIzaSyBYrdNSkWx8gUzkTyIMuIEKWMFfyU4ZuNs",authDomain:"netvibe-media.firebaseapp.com",projectId:"netvibe-media",storageBucket:"netvibe-media.firebasestorage.app",messagingSenderId:"345459958522",appId:"1:345459958522:web:5a7c1ee5517d8e60499f43",measurementId:"G-VQL10G9K24"};
 const ALLOWED_UID="Y1KvSU1aTPZHETiiIyk0evbgJIq2";
 const ALLOWED_EMAIL="noamn1047@gmail.com";
-const COLS=["orders","leads","submissions"];
 const g=id=>document.getElementById(id);
 
-function show(state){
-  g('auth').hidden=false;
-  g('auth-loading').hidden=state!=='loading';g('auth-login').hidden=state!=='login';g('auth-denied').hidden=state!=='denied';
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+let unsubs=[];
+const stop=()=>{unsubs.forEach(u=>u());unsubs=[]};
+
+function gate(msg,login,other,error){
+  g('app').hidden=true;g('auth').hidden=false;if(g('dlg').open)g('dlg').close();
+  g('auth-msg').textContent=msg;g('auth-msg').className=error?'err':'';
+  g('login-btn').hidden=!login;g('switch-btn').hidden=!other;
 }
-function norm(col,doc){
-  const d=doc.data();
-  const name=d.name||d.fullName||d.clientName||'ללא שם';
-  const phone=d.phone||d.phoneNumber||d.tel||'';
+function toLead(col,doc){
+  const d=doc.data(),name=d.name||d.fullName||d.clientName||'ללא שם';
   let date=null;
-  if(d.createdAt&&typeof d.createdAt.toDate==='function')date=d.createdAt.toDate();
-  else if(d.createdAt&&d.createdAt.seconds)date=new Date(d.createdAt.seconds*1000);
+  if(d.createdAt&&d.createdAt.seconds)date=new Date(d.createdAt.seconds*1000);
   else if(d.date){const x=new Date(d.date);if(!isNaN(x))date=x}
-  return{key:col+'/'+doc.id,name:d.business?`${name} (${d.business})`:name,phone,service:d.service||'',serviceLabel:d.serviceLabel||'',message:d.message||'',date};
+  return{key:col+'/'+doc.id,name:d.business?`${name} (${d.business})`:name,phone:d.phone||d.phoneNumber||d.tel||'',service:d.service||'',serviceLabel:d.serviceLabel||'',message:d.message||'',date};
 }
 
-let app,db,auth,unsubs=[];
-try{
-  app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);
-}catch(e){console.warn('Firebase init failed',e);show('login');g('auth-error').hidden=false;g('auth-error').textContent='שגיאה בחיבור ל-Firebase.'}
+g('login-btn').addEventListener('click',async()=>{
+  try{await signInWithPopup(auth,new GoogleAuthProvider())}
+  catch(e){console.error(e);gate('ההתחברות נכשלה. נסו שוב.',true,false,true)}
+});
+g('switch-btn').addEventListener('click',()=>signOut(auth));
+window.nvLogout=()=>signOut(auth);
 
-function startListeners(){
-  stopListeners();
-  COLS.forEach(col=>{
-    unsubs.push(onSnapshot(query(collection(db,col)),snap=>{
-      const arr=[];snap.forEach(doc=>arr.push(norm(col,doc)));window.nvSetLeads(col,arr);
-    },err=>console.info('Listener notice ('+col+'):',err.code||err.message)));
+onAuthStateChanged(auth,user=>{
+  stop();
+  if(!user){gate('הגישה מורשית לחשבון המנהל בלבד',true,false);return}
+  const ok=user.uid===ALLOWED_UID||(user.email||'').toLowerCase()===ALLOWED_EMAIL;
+  if(!ok){gate('החשבון '+(user.email||user.uid)+' אינו מורשה.',false,true,true);return}
+  g('auth').hidden=true;g('app').hidden=false;
+  ['orders','leads','submissions'].forEach(col=>{
+    unsubs.push(onSnapshot(collection(db,col),
+      snap=>window.nvSetLeads(col,snap.docs.map(d=>toLead(col,d))),
+      err=>console.info('leads ('+col+'):',err.code||err.message)));
   });
-}
-function stopListeners(){unsubs.forEach(u=>u());unsubs=[]}
-
-window.nvRefreshLeads=async function(){
-  let n=0;
-  for(const col of COLS){
-    try{const snap=await getDocs(collection(db,col));const arr=[];snap.forEach(d=>arr.push(norm(col,d)));window.nvSetLeads(col,arr);n+=arr.length}
-    catch(e){console.info('Refresh notice ('+col+'):',e.code||e.message)}
-  }
-  const t=document.createElement('div');t.className='toast';t.textContent='סונכרנו '+n+' פניות';g('toasts').appendChild(t);setTimeout(()=>t.remove(),3000);
-};
-window.nvLogout=async function(){try{await signOut(auth)}catch(e){console.error(e)}};
-
-if(auth){
-  g('google-btn').addEventListener('click',async()=>{
-    g('auth-error').hidden=true;
-    try{await signInWithPopup(auth,new GoogleAuthProvider())}
-    catch(err){g('auth-error').hidden=false;g('auth-error').textContent='ההתחברות נכשלה. נסה שוב.';console.error(err)}
-  });
-  onAuthStateChanged(auth,user=>{
-    if(!user){stopListeners();g('app').hidden=true;show('login');return}
-    const ok=user.uid===ALLOWED_UID||(user.email&&user.email.toLowerCase()===ALLOWED_EMAIL.toLowerCase());
-    if(ok){window.nvShowApp(user.email||ALLOWED_EMAIL);startListeners()}
-    else{stopListeners();g('app').hidden=true;show('denied');g('auth-denied-msg').textContent='החשבון ('+(user.email||user.uid)+') אינו מורשה לגישה ללוח הבקרה.'}
-  });
-}
+});
 </script>
 </body>
 </html>
