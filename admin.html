@@ -72,7 +72,10 @@ td .sub{display:block;color:var(--muted);font-size:.82rem}
 .chips{display:flex;gap:.25rem;flex-wrap:wrap}
 .chip{background:var(--soft);border-radius:6px;padding:.05rem .5rem;font-size:.78rem;font-weight:600;color:#24497f;white-space:nowrap}
 .acts{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
-.pay{min-width:112px}
+.pay{min-width:118px;min-height:38px;padding:.3rem .6rem;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:.88rem;cursor:pointer;background:#fff;transition:transform .15s,box-shadow .15s}
+.pay:hover{transform:translateY(-1px);box-shadow:0 6px 12px -8px rgba(8,33,71,.5)}
+.pay option{background:#fff;color:var(--ink)}
+.pay.cancel{background:#fef2f2;border-color:#fecaca;color:var(--red)}
 .pay.yes{background:var(--greenbg);border-color:#86efac;color:var(--green)}
 .pay.no{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
 .pay.future{border-style:dashed;color:var(--muted);font-weight:500}
@@ -82,7 +85,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem}
 .matrix th,.matrix td{text-align:center}
 .matrix tr>:first-child{position:sticky;inset-inline-start:0;z-index:1;text-align:start;min-width:140px;max-width:200px;border-inline-end:1px solid var(--line)}
 .matrix tbody tr>:first-child{background:#fff}
-.matrix .pay{min-width:92px;min-height:34px;padding:.2rem .5rem}
+.matrix .pay{min-width:104px;min-height:34px;padding:.2rem .35rem}
 .matrix td{padding:.4rem .35rem}
 
 .section-title{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:.5rem}
@@ -280,7 +283,7 @@ dialog[open]{animation:rise .3s ease}
   </section>
 
   <section class="panel" id="tab-matrix" role="tabpanel" hidden>
-    <p class="hint">לחיצה על משבצת מסמנת שהלקוח שילם על אותו חודש. לחיצה נוספת מבטלת.</p>
+    <p class="hint">בוחרים בכל משבצת אם הלקוח שילם על אותו חודש או לא.</p>
     <div id="matrix"></div>
   </section>
 
@@ -505,13 +508,17 @@ function avatar(c){
   const key=String(c.id);let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
   return `<span class="avatar" style="--a:${AVATARS[h%AVATARS.length]}" aria-hidden="true">${esc(Array.from(title(c).trim())[0]||'?')}</span>`;
 }
-function payButton(c,m,label){
+/* paid / not paid dropdown for one client in one month; the texts default to the matrix wording */
+function payMenu(c,m,paidText,unpaidText){
   const x=cell(c,m);
   if(x.state==='none')return '<span class="muted">—</span>';
-  const paid=x.state==='paid',future=!paid&&m>thisMonth();
-  const text=label?label(paid,future,x):paid?'✓ '+money(x.amount):future?money(x.amount):'לא שילם';
-  return `<button type="button" class="btn pay ${paid?'yes':future?'future':'no'}" data-act="pay" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${paid}" aria-label="${esc(title(c))}, ${esc(monthName(m))}: ${paid?'שולם':'לא שולם'}">${text}</button>`;
+  const paid=x.state==='paid',future=m>thisMonth();
+  return `<select class="pay ${paid?'yes':future?'future':'no'}" data-pay data-id="${esc(c.id)}" data-month="${m}" aria-label="${esc(title(c))}, ${esc(monthName(m))}">
+    <option value="1" ${paid?'selected':''}>${paidText||'✓ '+money(x.amount)}</option>
+    <option value="0" ${paid?'':'selected'}>${unpaidText||(future?(paid?'טרם שולם':money(x.amount)):'לא שילם')}</option></select>`;
 }
+const statusMenu=c=>`<select class="pay ${isActive(c)?'yes':'cancel'}" data-status data-id="${esc(c.id)}" aria-label="סטטוס ${esc(title(c))}">
+  <option value="1" ${isActive(c)?'selected':''}>✓ לקוח פעיל</option><option value="0" ${isActive(c)?'':'selected'}>✕ בוטל</option></select>`;
 const chip=k=>{const [icon,bg,ink]=SERVICE_STYLE[k]||SERVICE_STYLE.OTHER;return `<span class="chip s" style="--c-bg:${bg};--c-ink:${ink}">${icon} ${esc(SERVICES[k]||k)}</span>`};
 const chips=c=>c.services.length?`<div class="chips">${c.services.map(chip).join('')}</div>`:'<span class="muted">—</span>';
 const sorted=()=>[...S.clients].sort((a,b)=>(!isActive(a)-!isActive(b))||title(a).localeCompare(title(b),'he'));
@@ -524,19 +531,17 @@ function renderClients(){
   const rows=sorted().filter(c=>(filter==='all'||owes(c))&&(!q||[c.business,c.name,c.phone,c.site].join(' ').toLowerCase().includes(q)));
   if(!rows.length){$('clients').innerHTML=emptyBox(!S.clients.length?NO_CLIENTS:q?'לא נמצאו לקוחות.':'אין חובות. כולם שילמו 🎉');return}
   $('clients').innerHTML=`<div class="box stack"><table>
-    <thead><tr><th scope="col">לקוח</th><th scope="col">שירותים</th><th scope="col">תשלום</th><th scope="col">לקוח מ־</th><th scope="col">שילם עד היום</th><th scope="col">החודש</th><th scope="col"><span class="muted">פעולות</span></th></tr></thead>
+    <thead><tr><th scope="col">לקוח</th><th scope="col">סטטוס</th><th scope="col">שירותים</th><th scope="col">תשלום</th><th scope="col">לקוח מ־</th><th scope="col">שילם עד היום</th><th scope="col">החודש</th><th scope="col"><span class="muted">פעולות</span></th></tr></thead>
     <tbody>${rows.map(c=>{
       const site=siteUrl(c.site),wa=waLink(c.phone),debts=oldDebts(c);
       /* a one-time client is settled by any payment, whatever its month */
       const settled=isOnce(c)&&clientPayments(c).length&&cell(c,cur).state!=='paid';
-      const status=settled?'<span class="chip">✓ שולם</span>'
-        :isOnce(c)&&cell(c,cur).state==='none'&&isActive(c)&&Number(c.price)>0&&c.startMonth<cur
-          ?'<span class="muted">—</span>'
-          :payButton(c,cur,paid=>paid?'✓ שילם':'לא שילם');
+      const status=settled?payMenu(c,clientPayments(c)[0].month,'✓ שולם','לא שולם'):payMenu(c,cur,'✓ שילם','לא שילם');
       return `<tr class="${isActive(c)?'':'off'}">
-        <td data-label=""><div class="client-cell">${avatar(c)}<div><b>${esc(title(c))}</b>${isActive(c)?'':' <span class="chip">לא פעיל</span>'}
+        <td data-label=""><div class="client-cell">${avatar(c)}<div><b>${esc(title(c))}</b>
           <span class="sub">${esc(c.business?c.name:'')}${c.phone?` <span class="ltr">${esc(c.phone)}</span>`:''}</span>
           ${c.notes?`<span class="sub notes">${esc(c.notes)}</span>`:''}</div></div></td>
+        <td data-label="סטטוס">${statusMenu(c)}</td>
         <td data-label="שירותים">${chips(c)}</td>
         <td data-label="תשלום" class="num"><div><b>${money(c.price)}</b><span class="sub">${isOnce(c)?'חד-פעמי':'לחודש'}</span></div></td>
         <td data-label="לקוח מ־" class="num">${esc(monthShort(c.startMonth))}</td>
@@ -558,7 +563,7 @@ function renderMatrix(){
   $('matrix').innerHTML=`<div class="box matrix"><table>
     <thead><tr><th scope="col">לקוח</th>${ms.map(m=>`<th scope="col" class="${cls(m)}">${esc(monthShort(m))}</th>`).join('')}<th scope="col">סה״כ</th></tr></thead>
     <tbody>${list.map(c=>`<tr class="${isActive(c)?'':'off'}"><th scope="row">${esc(title(c))}<span class="hint" style="display:block;font-weight:400">${money(c.price)} ${isOnce(c)?'חד-פעמי':'לחודש'}</span></th>
-      ${ms.map(m=>`<td>${payButton(c,m)}</td>`).join('')}
+      ${ms.map(m=>`<td>${payMenu(c,m)}</td>`).join('')}
       <td class="num"><b>${money(sum(clientPayments(c).filter(p=>p.month>=START),p=>p.amount))}</b></td></tr>`).join('')}</tbody>
     <tfoot><tr><th scope="row">נכנס בחודש</th>${ms.map(m=>`<td class="num ${cls(m)}">${money(monthStats(m).total)}</td>`).join('')}<td class="num">${money(sum(S.payments.filter(p=>p.month>=START),p=>p.amount))}</td></tr></tfoot>
   </table></div>`;
@@ -612,7 +617,7 @@ function renderDetail(){
     <thead><tr><th scope="col">לקוח</th><th scope="col">שירותים</th><th scope="col">סוג</th><th scope="col">סכום</th><th scope="col">סומן בתאריך</th><th scope="col">סטטוס</th></tr></thead>
     <tbody>${rows.map(({c,x})=>`<tr><td data-label="לקוח"><b>${esc(title(c))}</b></td><td data-label="שירותים">${chips(c)}</td><td data-label="סוג">${isOnce(c)?'חד-פעמי':'חודשי'}</td>
       <td data-label="סכום" class="num"><b>${money(x.amount)}</b></td><td data-label="סומן בתאריך" class="num">${esc(dates(x.pays))}</td>
-      <td data-label="סטטוס">${payButton(c,m,paid=>paid?'✓ שילם':future?'טרם שולם':'לא שילם')}</td></tr>`).join('')}
+      <td data-label="סטטוס">${payMenu(c,m,'✓ שילם',future?'טרם שולם':'לא שילם')}</td></tr>`).join('')}
     ${orphans.map(p=>`<tr class="off"><td data-label="לקוח"><b>${esc(p.clientName||'לקוח שנמחק')}</b></td><td data-label="שירותים">—</td><td data-label="סוג">${p.billing==='ONCE'?'חד-פעמי':'חודשי'}</td><td data-label="סכום" class="num"><b>${money(p.amount)}</b></td><td data-label="סומן בתאריך" class="num">${esc(dates([p]))}</td><td data-label="סטטוס"><span class="chip">נמחק</span></td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderLeads(){
@@ -662,15 +667,7 @@ $('form').addEventListener('submit',e=>{
     status:old&&isActive(old)===on?old.status:on?'ACTIVE':'PAUSED'
   };
   if(old){
-    const was=isActive(old);
-    /* stop billing from this month (or next month if this one is already paid) */
-    if(was&&!on)data.inactiveFrom=cell(old,cur).state==='paid'?addMonths(cur,1):cur;
-    /* back to active: the months in between are not owed */
-    if(!was&&on){
-      const from=old.inactiveFrom||data.startMonth;
-      if(from<cur)data.gaps=[...(old.gaps||[]),[from,cur]];
-      delete old.inactiveFrom;
-    }
+    if(isActive(old)!==on){old.startMonth=data.startMonth;setActive(old,on);data.status=old.status}
     Object.assign(old,data);
   }else{
     if(!on)data.inactiveFrom=data.startMonth;
@@ -681,26 +678,53 @@ $('form').addEventListener('submit',e=>{
 });
 
 /* ---------- actions ---------- */
+/* billing stops from this month, or from the next one if this month is already paid */
+const stopMonth=c=>cell(c,thisMonth()).state==='paid'?addMonths(thisMonth(),1):thisMonth();
+function setActive(c,on){
+  if(isActive(c)===on)return;
+  if(on){
+    /* back to active: the months in between are not owed */
+    const from=c.inactiveFrom||c.startMonth,cur=thisMonth();
+    if(from<cur)c.gaps=[...(c.gaps||[]),[from,cur]];
+    delete c.inactiveFrom;c.status='ACTIVE';
+  }else{
+    c.inactiveFrom=stopMonth(c);c.status='CANCELLED';
+  }
+}
+function changeStatus(c,on){
+  if(!on&&!confirm(`לבטל את ${title(c)}? לא יחויב החל מ${monthName(stopMonth(c))}. התשלומים הקודמים נשמרים.`))return render();
+  setActive(c,on);save();render();
+  toast(on?`${title(c)} חזר להיות לקוח פעיל`:`${title(c)} בוטל`);
+  const again=[...document.querySelectorAll('[data-status]')].find(s=>s.dataset.id===c.id);
+  if(again){again.classList.add('pop');again.focus({preventScroll:true})}
+}
 function togglePaid(c,m,from){
   const x=cell(c,m),box=from.getBoundingClientRect(),panel=from.closest('.panel');
   let celebrate=false;
   if(x.state==='paid'){
-    if(!confirm(`לבטל את התשלום של ${title(c)} על ${monthName(m)} (${money(x.amount)})?`))return;
+    if(!confirm(`לבטל את התשלום של ${title(c)} על ${monthName(m)} (${money(x.amount)})?`))return render();
     const ids=new Set(x.pays.map(p=>p.id));
     S.payments=S.payments.filter(p=>!ids.has(p.id));
   }else if(x.state==='due'){
-    if(m>thisMonth()&&!confirm(`לסמן תשלום מראש של ${title(c)} על ${monthName(m)}?`))return;
+    if(m>thisMonth()&&!confirm(`לסמן תשלום מראש של ${title(c)} על ${monthName(m)}?`))return render();
     S.payments.push({id:uid('p'),clientId:c.id,amount:x.amount,date:today(),month:m,note:''});
     toast(`🎉 נרשם תשלום: ${title(c)}, ${monthName(m)}`);
     celebrate=true;
   }
   save();render();
+  const again=[...(panel?panel.querySelectorAll('[data-pay]'):[])].find(s=>s.dataset.id===c.id&&s.dataset.month===m);
+  if(again)again.focus({preventScroll:true});
   if(celebrate){
     confetti(box.left+box.width/2,box.top+box.height/2);
-    const again=[...(panel?panel.querySelectorAll('[data-act=pay]'):[])].find(b=>b.dataset.id===c.id&&b.dataset.month===m);
     if(again)again.classList.add('pop');
   }
 }
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-pay],[data-status]');if(!el)return;
+  const c=S.clients.find(x=>x.id===el.dataset.id),on=el.value==='1';if(!c)return;
+  if(el.hasAttribute('data-status'))changeStatus(c,on);
+  else if((cell(c,el.dataset.month).state==='paid')!==on)togglePaid(c,el.dataset.month,el);
+});
 function showTab(t){
   tab=t;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
@@ -717,7 +741,6 @@ document.addEventListener('click',e=>{
   switch(el.dataset.act){
     case 'new':openClient();break;
     case 'edit':if(c)openClient(c);break;
-    case 'pay':if(c)togglePaid(c,el.dataset.month,el);break;
     case 'month':selMonth=el.dataset.month;renderIncome();$('month-select').scrollIntoView({behavior:'smooth',block:'start'});break;
     case 'close':$('dlg').close();break;
     case 'delete':{
