@@ -500,6 +500,10 @@ body.acc-still .reel-toggle{display:none}
 .pf-filter:hover{border-color:var(--blue)}
 .pf-filter[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .pf-filter:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* categories inside "websites", shown only when that filter is chosen */
+.pf-sub{display:none;margin:0 0 1.4rem}
+[data-view="websites"] .pf-sub{display:flex}
+.pf-sub .pf-filter{min-height:44px;padding:.4rem 1.1rem;font-size:.9rem}
 /* "all" lists only the categories that already have work in them */
 [data-view="all"] .pf-sec:has(.works-empty){display:none}
 .pf-cta{text-align:center}

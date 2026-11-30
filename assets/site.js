@@ -126,6 +126,7 @@
         out[k]=res;
       });
       out.previews=man.videoPreviews||[];
+      out.siteCategories=meta.siteCategories||[];
       return out;
     })}
     return worksReq;
@@ -265,10 +266,28 @@
         var body=el('div','work-body');
         if(it.title)body.appendChild(el('h3',null,it.title));
         if(it.desc)body.appendChild(el('p',null,it.desc));
+        if(it.cat)card.setAttribute('data-sub',it.cat);
         if(body.children.length)card.appendChild(body);box.appendChild(card);
       });
+      if(kind==='sites')buildSubFilter(box,list,w.siteCategories||[]);
     });
   });
+  /* business categories above the websites gallery; only categories that have a site get a button */
+  function buildSubFilter(box,list,cats){
+    var used=cats.filter(function(c){return list.some(function(it){return it.cat===c.id})});
+    if(used.length<2)return;
+    var row=el('div','pf-filters pf-sub');row.setAttribute('role','group');row.setAttribute('aria-label','סינון אתרים לפי תחום');
+    [{id:'',name:'הכל'}].concat(used).forEach(function(c){
+      var b=el('button','pf-filter',c.name);b.type='button';
+      b.setAttribute('data-sub-filter',c.id);b.setAttribute('aria-pressed',String(!c.id));
+      b.addEventListener('click',function(){
+        [].forEach.call(row.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+        [].forEach.call(box.children,function(card){card.hidden=!!c.id&&card.getAttribute('data-sub')!==c.id});
+      });
+      row.appendChild(b);
+    });
+    box.parentNode.insertBefore(row,box);
+  }
 
   /* ---------- portfolio filter (portfolio.html), linkable as #websites / #cards / #videos ---------- */
   var pf=d.querySelector('[data-portfolio]');
@@ -279,6 +298,8 @@
       pf.setAttribute('data-view',c);
       pfBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===c))});
       pfSecs.forEach(function(s){s.hidden=c!=='all'&&s.dataset.cat!==c});
+      /* leaving the websites view clears its category choice */
+      var sub=pf.querySelector('[data-sub-filter=""]');if(sub&&c!=='websites')sub.click();
     };
     var pfHash=function(){var c=location.hash.slice(1);if(pfHas(c))pfShow(c)};
     pfBtns.forEach(function(b){b.addEventListener('click',function(){
