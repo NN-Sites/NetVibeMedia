@@ -172,7 +172,7 @@
 :root{
   --bg:#ffffff; --bg2:#eef7ff; --card:#ffffff; --line:#d5e8fa;
   --ink:#082147; --muted:#44597a; --accent:#1160d4; --accent-d:#0b4aad; --on-accent:#fff; --sky:#38bdf8;
-  --wa:#25d366; --wa-d:#128c4a; --red:#c62828;
+  --wa:#1160d4; --wa-d:#0b4aad; --red:#c62828;
   --r:20px; --maxw:1140px; --safe-b:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -193,9 +193,6 @@ p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:54px;padding:.8rem 1.5rem;border-radius:16px;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer;touch-action:manipulation;transition:transform .15s,box-shadow .2s,background .2s}
 .btn:active{transform:scale(.98)}
 .btn-y{background:var(--accent);color:var(--on-accent);box-shadow:0 12px 30px -10px rgba(17,96,212,.6)}
-.btn-y:hover{background:var(--accent-d)}
-.btn-wa{background:var(--wa);color:#04210f;box-shadow:0 12px 30px -10px rgba(37,211,102,.55)}
-.btn-wa:hover{background:#3be07a}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn-block{width:100%}
@@ -215,7 +212,7 @@ p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
 .hero{position:relative;padding:6rem 0 3rem;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
   radial-gradient(60% 40% at 85% 0,rgba(17,96,212,.18),transparent 70%),
-  radial-gradient(50% 40% at 0 60%,rgba(37,211,102,.08),transparent 70%)}
+  radial-gradient(50% 40% at 0 60%,rgba(17,96,212,.08),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;z-index:-1;opacity:.9;
   background:repeating-linear-gradient(90deg,var(--accent) 0 28px,#7dd3fc 28px 56px)}
 .hero-grid{display:grid;gap:2.2rem;align-items:center}
@@ -243,12 +240,12 @@ h1{font-size:clamp(2.2rem,9.6vw,3.9rem);font-weight:900;margin:1rem 0}
 .m-car svg{width:46px;height:46px}
 .m-row{display:flex;justify-content:space-between;align-items:center;background:#eaf5fe;border-radius:11px;padding:.4rem .6rem;font-size:.68rem;color:var(--muted)}
 .m-row b{color:var(--ink);font-size:.78rem}
-.m-wa{margin-top:auto;background:var(--wa);color:#04210f;font-weight:800;font-size:.8rem;text-align:center;border-radius:12px;padding:.6rem;display:flex;gap:.4rem;align-items:center;justify-content:center}
+.m-wa{margin-top:auto;background:var(--wa);color:#fff;font-weight:800;font-size:.8rem;text-align:center;border-radius:12px;padding:.6rem;display:flex;gap:.4rem;align-items:center;justify-content:center}
 .pop{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.6rem .85rem;display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.82rem;box-shadow:0 18px 40px -16px rgba(8,33,71,.35);animation:float 5s ease-in-out infinite}
 .pop .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(17,96,212,.14);color:var(--accent)}
 .pop small{display:block;color:var(--muted);font-weight:500;font-size:.7rem}
 .pop-a{inset:12% auto auto 0}.pop-b{inset:auto 0 12% auto;animation-delay:-2.2s}
-.pop-a .ic{background:rgba(37,211,102,.16);color:var(--wa-d)}
+.pop-a .ic{background:rgba(56,189,248,.18);color:var(--wa-d)}
 @keyframes float{50%{translate:0 -10px}}
 .eg{text-align:center;color:var(--muted);font-size:.75rem;margin-top:.5rem}
 
@@ -430,6 +427,24 @@ body.acc-still{scroll-behavior:auto}
 h1 .hl,h2 .hl,.vs span{font-family:'Gveret Levin','Assistant',cursive;font-weight:400;letter-spacing:0;font-size:1.12em}
 .kicker{font-family:'Gveret Levin','Assistant',cursive;font-weight:400;font-size:1.6rem;letter-spacing:0}
 .amount{flex-wrap:wrap}.amount b{white-space:nowrap}
+/* ---------- button animations ---------- */
+@keyframes btn-flow{50%{background-position:100% 50%}}
+@keyframes btn-shine{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes btn-glow{50%{box-shadow:0 14px 34px -6px rgba(56,189,248,.85)}}
+@keyframes btn-wiggle{0%,70%,90%,100%{rotate:0deg;scale:1}74%{rotate:-16deg;scale:1.18}78%{rotate:13deg;scale:1.18}82%{rotate:-8deg;scale:1.08}86%{rotate:4deg}}
+.btn-wa,.btn-y{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#0b47b5,#1160d4,#0a7cb8,#1160d4,#0b47b5) border-box;background-size:220% 100%;box-shadow:0 10px 24px -10px rgba(17,96,212,.65);animation:btn-flow 6s ease-in-out infinite,btn-glow 2.8s ease-in-out infinite}
+.btn-wa:hover,.btn-y:hover{color:#fff;box-shadow:0 18px 38px -8px rgba(56,189,248,.8)}
+.btn-wa::after,.btn-y::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);pointer-events:none;animation:btn-shine 3.6s ease-in-out infinite}
+.btn-wa .icon{animation:btn-wiggle 3.6s ease-in-out infinite}
+.btn .icon{transition:translate .25s}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-3px)}
+  .btn:hover use[href="#i-arrow"]{translate:-3px 0}
+}
+.btn:active{transform:scale(.95)}
+body.acc-contrast .btn-wa,body.acc-contrast .btn-y{background:#ffea00;color:#000;animation:none}
+body.acc-contrast .btn::after{display:none}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}}
 </style>
 </head>
 <body>
