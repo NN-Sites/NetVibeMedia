@@ -9,7 +9,8 @@
     {"file": "logo2.webp", "name": "לוגו2"},
     {"file": "maayan-nagar.webp", "name": "מעין נגר"},
     {"file": "walkie.webp", "name": "Walkie"},
-    {"file": "ping.webp", "name": "Ping"}
+    {"file": "ping.webp", "name": "Ping"},
+    {"file": "oren-taxi.webp", "name": "OREN TAXI"}
   ],
   "videos": [
     {"file": "B-Burger-Ad-15s.mp4", "business": "B Burger", "logo": "client-logos/b-burger.webp"},
