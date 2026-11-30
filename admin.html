@@ -36,7 +36,7 @@ a{color:var(--accent)}
 .auth-card{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:2rem;text-align:center;display:grid;gap:1rem;justify-items:center}
 .err{color:var(--red);font-weight:600}
 
-.wrap{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.wrap{max-width:1280px;margin:0 auto;padding:1.5rem 1.2rem 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
 header{display:flex;align-items:center;gap:.7rem}
 header h1{font-size:1.35rem;margin-inline-end:auto}
 
@@ -168,7 +168,31 @@ tbody tr:hover>*{background:#f5faff}
 tr.current>*{background:#eff6ff}
 .client-cell{display:flex;gap:.7rem;align-items:flex-start}
 .avatar{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;background:var(--a);box-shadow:0 6px 12px -6px var(--a)}
-.chip.s{background:var(--c-bg);color:var(--c-ink)}
+.chip.s{background:var(--c-bg);color:var(--c-ink);font-size:.88rem;padding:.25rem .75rem;border-radius:8px}
+
+/* spacious client cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+.client{background:#fff;border-radius:18px;padding:1.5rem 1.7rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;box-shadow:0 10px 28px -18px rgba(8,33,71,.55);transition:box-shadow .2s,transform .2s}
+.client:hover{transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(8,33,71,.55)}
+.client.off{background:#f8fafc}
+.client.off .client-cell,.client.off .c-services,.client.off .field:not(:first-child){opacity:.6}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.c-head .client-cell{align-items:center;gap:1rem}
+.c-head .avatar{width:52px;height:52px;font-size:1.35rem;border-radius:16px}
+.client h3{margin:0;font-size:1.3rem;font-weight:800}
+.contact{color:var(--muted)}
+.c-head .acts{gap:.6rem}
+.c-head .btn{min-height:42px;padding:.45rem 1.1rem}
+.c-services{display:grid;gap:.7rem}
+.c-services .chips{gap:.5rem}
+.c-services .notes{color:var(--muted);font-size:.92rem}
+.c-fields{margin:0;border-top:1px solid var(--line);padding-top:1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem}
+.field dt{color:var(--muted);font-size:.85rem;margin-bottom:.45rem}
+.field dd{margin:0;min-height:40px}
+.field dd>b{font-size:1.2rem;line-height:40px;white-space:nowrap}
+.field .pay{width:100%;max-width:170px;min-height:40px}
+.field .debt{margin-top:.4rem}
+.pay.pending{background:linear-gradient(120deg,#e0f2fe,#bfdbfe);border-color:#93c5fd;color:#1e40af}
 .empty{font-size:1.05rem}
 .empty::before{content:"✨";display:block;font-size:2rem;margin-bottom:.3rem;animation:float 3s ease-in-out infinite}
 
@@ -203,6 +227,8 @@ dialog[open]{animation:rise .3s ease}
 .enter>*,.panel.enter tbody tr{animation:rise .45s ease both}
 .panel.enter tbody tr:nth-child(2){animation-delay:.05s}.panel.enter tbody tr:nth-child(3){animation-delay:.1s}.panel.enter tbody tr:nth-child(4){animation-delay:.15s}.panel.enter tbody tr:nth-child(5){animation-delay:.2s}.panel.enter tbody tr:nth-child(n+6){animation-delay:.25s}
 .panel.enter .col i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.panel.enter .client{animation:rise .45s ease both}
+.panel.enter .client:nth-child(2){animation-delay:.07s}.panel.enter .client:nth-child(3){animation-delay:.14s}.panel.enter .client:nth-child(n+4){animation-delay:.2s}
 .confetti{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:50;animation:burst .9s ease-out forwards}
 
 @keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
@@ -214,7 +240,9 @@ dialog[open]{animation:rise .3s ease}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 
 @media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.tabs{justify-self:stretch}.tabs button{flex:1;padding:.55rem .25rem;font-size:.85rem}}
+@media (max-width:520px){.tabs{justify-self:stretch}.tabs button{flex:1;padding:.55rem .25rem;font-size:.85rem}.client{padding:1.1rem}.c-fields{grid-template-columns:1fr 1fr}.c-head .acts{width:100%;flex-wrap:nowrap}.c-head .btn{flex:1;padding:.45rem .3rem}}
+th,td{padding:.85rem 1rem}
+.matrix td{padding:.65rem .5rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){
   /* client and month-detail tables become cards */
@@ -326,6 +354,7 @@ dialog[open]{animation:rise .3s ease}
       <label>תשלום (₪)<input class="inp" id="f-price" type="number" min="0" step="any" inputmode="decimal"></label>
       <label>לקוח מחודש<select class="inp" id="f-start"></select></label>
     </div>
+    <label>סטטוס<select class="inp" id="f-status"></select></label>
     <fieldset>
       <legend>שירותים</legend>
       <div class="checks" id="f-services"></div>
@@ -333,7 +362,6 @@ dialog[open]{animation:rise .3s ease}
     <label>הערות<textarea class="inp" id="f-notes" rows="2"></textarea></label>
     <div class="checks">
       <label class="check"><input type="checkbox" id="f-once">תשלום חד-פעמי (לא חודשי)</label>
-      <label class="check"><input type="checkbox" id="f-active">לקוח פעיל</label>
     </div>
     <div class="foot">
       <button type="button" class="btn btn-danger" data-act="delete" id="f-delete">מחיקת לקוח</button>
@@ -467,8 +495,9 @@ function renderStats(){
   countTo($('meter-pct'),pct,n=>n+'%');
   $('meter-bar').style.width=pct+'%';
   $('meter-text').textContent=!expected?'עדיין אין חיובים החודש':now.due?`נכנסו ${money(now.total)} מתוך ${money(expected)}`:`כל הכבוד! ${money(now.total)} נגבו במלואם 🎉`;
-  countTo($('s-count'),active.length,String);
-  $('s-count-sub').textContent=S.clients.length>active.length?(S.clients.length-active.length)+' לא פעילים':'';
+  const count=k=>S.clients.filter(c=>statusKey(c)===k).length;
+  countTo($('s-count'),count('ACTIVE'),String);
+  $('s-count-sub').textContent=[count('PENDING')?'בתהליך: '+count('PENDING'):'',count('CANCELLED')?'בוטלו: '+count('CANCELLED'):''].filter(Boolean).join(' · ');
   countTo($('s-mrr'),sum(monthly,c=>c.price),money);
   $('s-mrr-sub').textContent=monthly.length+' לקוחות חודשיים';
   $('s-paid-label').textContent='נכנס ב'+monthWord;
@@ -517,8 +546,11 @@ function payMenu(c,m,paidText,unpaidText){
     <option value="1" ${paid?'selected':''}>${paidText||'✓ '+money(x.amount)}</option>
     <option value="0" ${paid?'':'selected'}>${unpaidText||(future?(paid?'טרם שולם':money(x.amount)):'לא שילם')}</option></select>`;
 }
-const statusMenu=c=>`<select class="pay ${isActive(c)?'yes':'cancel'}" data-status data-id="${esc(c.id)}" aria-label="סטטוס ${esc(title(c))}">
-  <option value="1" ${isActive(c)?'selected':''}>✓ לקוח פעיל</option><option value="0" ${isActive(c)?'':'selected'}>✕ בוטל</option></select>`;
+/* value, label, color class. a client in progress is billed like an active one */
+const STATUSES=[['ACTIVE','✓ לקוח פעיל','yes'],['PENDING','⚙ בתהליך','pending'],['CANCELLED','✕ בוטל','cancel']];
+const statusKey=c=>!isActive(c)?'CANCELLED':c.status==='PENDING'?'PENDING':'ACTIVE';
+const statusOptions=key=>STATUSES.map(([v,label])=>`<option value="${v}" ${v===key?'selected':''}>${label}</option>`).join('');
+const statusMenu=c=>`<select class="pay ${STATUSES.find(s=>s[0]===statusKey(c))[2]}" data-status data-id="${esc(c.id)}" aria-label="סטטוס ${esc(title(c))}">${statusOptions(statusKey(c))}</select>`;
 const chip=k=>{const [icon,bg,ink]=SERVICE_STYLE[k]||SERVICE_STYLE.OTHER;return `<span class="chip s" style="--c-bg:${bg};--c-ink:${ink}">${icon} ${esc(SERVICES[k]||k)}</span>`};
 const chips=c=>c.services.length?`<div class="chips">${c.services.map(chip).join('')}</div>`:'<span class="muted">—</span>';
 const sorted=()=>[...S.clients].sort((a,b)=>(!isActive(a)-!isActive(b))||title(a).localeCompare(title(b),'he'));
@@ -530,29 +562,35 @@ function renderClients(){
   const owes=c=>cell(c,cur).state==='due'||oldDebts(c).length>0;
   const rows=sorted().filter(c=>(filter==='all'||owes(c))&&(!q||[c.business,c.name,c.phone,c.site].join(' ').toLowerCase().includes(q)));
   if(!rows.length){$('clients').innerHTML=emptyBox(!S.clients.length?NO_CLIENTS:q?'לא נמצאו לקוחות.':'אין חובות. כולם שילמו 🎉');return}
-  $('clients').innerHTML=`<div class="box stack"><table>
-    <thead><tr><th scope="col">לקוח</th><th scope="col">סטטוס</th><th scope="col">שירותים</th><th scope="col">תשלום</th><th scope="col">לקוח מ־</th><th scope="col">שילם עד היום</th><th scope="col">החודש</th><th scope="col"><span class="muted">פעולות</span></th></tr></thead>
-    <tbody>${rows.map(c=>{
+  const field=(label,value)=>`<div class="field"><dt>${label}</dt><dd>${value}</dd></div>`;
+  $('clients').innerHTML=`<div class="cards">${rows.map(c=>{
       const site=siteUrl(c.site),wa=waLink(c.phone),debts=oldDebts(c);
       /* a one-time client is settled by any payment, whatever its month */
       const settled=isOnce(c)&&clientPayments(c).length&&cell(c,cur).state!=='paid';
       const status=settled?payMenu(c,clientPayments(c)[0].month,'✓ שולם','לא שולם'):payMenu(c,cur,'✓ שילם','לא שילם');
-      return `<tr class="${isActive(c)?'':'off'}">
-        <td data-label=""><div class="client-cell">${avatar(c)}<div><b>${esc(title(c))}</b>
-          <span class="sub">${esc(c.business?c.name:'')}${c.phone?` <span class="ltr">${esc(c.phone)}</span>`:''}</span>
-          ${c.notes?`<span class="sub notes">${esc(c.notes)}</span>`:''}</div></div></td>
-        <td data-label="סטטוס">${statusMenu(c)}</td>
-        <td data-label="שירותים">${chips(c)}</td>
-        <td data-label="תשלום" class="num"><div><b>${money(c.price)}</b><span class="sub">${isOnce(c)?'חד-פעמי':'לחודש'}</span></div></td>
-        <td data-label="לקוח מ־" class="num">${esc(monthShort(c.startMonth))}</td>
-        <td data-label="שילם עד היום" class="num">${money(sum(clientPayments(c).filter(p=>p.month>=START),p=>p.amount))}</td>
-        <td data-label="החודש"><div>${status}${debts.length?`<span class="debt">חוב קודם: ${money(sum(debts,x=>x.amount))}</span>`:''}</div></td>
-        <td data-label=""><div class="acts">
-          ${site?`<a class="btn btn-site" href="${esc(site)}" target="_blank" rel="noopener">🔗 לאתר</a>`:''}
-          ${wa?`<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ</a>`:''}
-          <button type="button" class="btn" data-act="edit" data-id="${esc(c.id)}">✏️ עריכה</button>
-        </div></td></tr>`;
-    }).join('')}</tbody></table></div>`;
+      const contact=[c.business&&c.name?esc(c.name):'',c.phone?`<span class="ltr">${esc(c.phone)}</span>`:''].filter(Boolean).join(' · ');
+      return `<article class="client ${isActive(c)?'':'off'}">
+        <div class="c-head">
+          <div class="client-cell">${avatar(c)}<div>
+            <h3>${esc(title(c))}</h3>
+            ${contact?`<p class="contact">${contact}</p>`:''}
+          </div></div>
+          <div class="acts">
+            ${site?`<a class="btn btn-site" href="${esc(site)}" target="_blank" rel="noopener">🔗 לאתר</a>`:''}
+            ${wa?`<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ</a>`:''}
+            <button type="button" class="btn" data-act="edit" data-id="${esc(c.id)}">✏️ עריכה</button>
+          </div>
+        </div>
+        <div class="c-services">${chips(c)}${c.notes?`<p class="notes">📝 ${esc(c.notes)}</p>`:''}</div>
+        <dl class="c-fields">
+          ${field('סטטוס',statusMenu(c))}
+          ${field(isOnce(c)?'תשלום חד-פעמי':'תשלום בחודש',`<b>${money(c.price)}</b>`)}
+          ${field('החודש',status+(debts.length?`<span class="debt">חוב קודם: ${money(sum(debts,x=>x.amount))}</span>`:''))}
+          ${field('שילם עד היום',`<b>${money(sum(clientPayments(c).filter(p=>p.month>=START),p=>p.amount))}</b>`)}
+          ${field('לקוח מאז',`<b>${esc(monthName(c.startMonth))}</b>`)}
+        </dl>
+      </article>`;
+    }).join('')}</div>`;
 }
 
 function renderMatrix(){
@@ -647,7 +685,7 @@ function openClient(c,prefill){
   $('f-site').value=d.site||'';
   $('f-notes').value=d.notes||'';
   $('f-once').checked=d.billing==='ONCE';
-  $('f-active').checked=isActive(d);
+  $('f-status').innerHTML=statusOptions(statusKey(d));
   const opts=months();if(!opts.includes(d.startMonth))opts.push(d.startMonth);
   $('f-start').innerHTML=opts.sort().map(m=>`<option value="${esc(m)}" ${m===d.startMonth?'selected':''}>${esc(monthName(m))}</option>`).join('');
   $('f-services').innerHTML=Object.keys(SERVICES).map(k=>`<label class="check"><input type="checkbox" value="${k}" ${d.services.includes(k)?'checked':''}>${esc(SERVICES[k])}</label>`).join('');
@@ -658,16 +696,15 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const rawSite=$('f-site').value.trim(),site=siteUrl(rawSite);
   if(rawSite&&!site){alert('הקישור לאתר לא תקין');$('f-site').focus();return}
-  const old=S.clients.find(c=>c.id===editId),on=$('f-active').checked,cur=thisMonth();
+  const old=S.clients.find(c=>c.id===editId),status=$('f-status').value,on=status!=='CANCELLED';
   const services=[...$('f-services').querySelectorAll('input:checked')].map(i=>i.value);
   const data={
     business:$('f-business').value.trim(),name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),
     price:Math.max(0,Number($('f-price').value)||0),site,services,service:services[0]||'OTHER',
-    startMonth:$('f-start').value,notes:$('f-notes').value.trim(),billing:$('f-once').checked?'ONCE':'MONTHLY',
-    status:old&&isActive(old)===on?old.status:on?'ACTIVE':'PAUSED'
+    startMonth:$('f-start').value,notes:$('f-notes').value.trim(),billing:$('f-once').checked?'ONCE':'MONTHLY',status
   };
   if(old){
-    if(isActive(old)!==on){old.startMonth=data.startMonth;setActive(old,on);data.status=old.status}
+    if(isActive(old)!==on){old.startMonth=data.startMonth;setActive(old,on)}
     Object.assign(old,data);
   }else{
     if(!on)data.inactiveFrom=data.startMonth;
@@ -691,10 +728,11 @@ function setActive(c,on){
     c.inactiveFrom=stopMonth(c);c.status='CANCELLED';
   }
 }
-function changeStatus(c,on){
+function changeStatus(c,status){
+  const on=status!=='CANCELLED';
   if(!on&&!confirm(`לבטל את ${title(c)}? לא יחויב החל מ${monthName(stopMonth(c))}. התשלומים הקודמים נשמרים.`))return render();
-  setActive(c,on);save();render();
-  toast(on?`${title(c)} חזר להיות לקוח פעיל`:`${title(c)} בוטל`);
+  setActive(c,on);c.status=status;save();render();
+  toast(`${title(c)}: ${STATUSES.find(s=>s[0]===status)[1]}`);
   const again=[...document.querySelectorAll('[data-status]')].find(s=>s.dataset.id===c.id);
   if(again){again.classList.add('pop');again.focus({preventScroll:true})}
 }
@@ -722,7 +760,7 @@ function togglePaid(c,m,from){
 document.addEventListener('change',e=>{
   const el=e.target.closest('[data-pay],[data-status]');if(!el)return;
   const c=S.clients.find(x=>x.id===el.dataset.id),on=el.value==='1';if(!c)return;
-  if(el.hasAttribute('data-status'))changeStatus(c,on);
+  if(el.hasAttribute('data-status'))changeStatus(c,el.value);
   else if((cell(c,el.dataset.month).state==='paid')!==on)togglePaid(c,el.dataset.month,el);
 });
 function showTab(t){
