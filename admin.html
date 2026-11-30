@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NetVibeMedia | הלקוחות שלי</title>
+<title>NetVibeMedia | ניהול לקוחות</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#082147">
 <meta name="color-scheme" content="light">
@@ -17,13 +17,14 @@
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant',system-ui,'Segoe UI',Arial,sans-serif;font-size:1rem;line-height:1.45}
 [hidden]{display:none!important}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 h1,h2,p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.muted{color:var(--muted)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.35rem .8rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
 .btn:hover{background:var(--soft)}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-primary:hover{background:#0b4aad}
@@ -35,14 +36,20 @@ a{color:var(--accent)}
 .auth-card{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:2rem;text-align:center;display:grid;gap:1rem;justify-items:center}
 .err{color:var(--red);font-weight:600}
 
-.wrap{max-width:960px;margin:0 auto;padding:1.2rem 1rem 3rem;display:grid;gap:1rem}
+.wrap{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 header{display:flex;align-items:center;gap:.7rem}
 header h1{font-size:1.35rem;margin-inline-end:auto}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
-.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
-.stat span{display:block;color:var(--muted);font-size:.85rem}
-.stat b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem}
+.stat span,.stat small{display:block;color:var(--muted);font-size:.84rem}
+.stat b{font-size:1.45rem;font-variant-numeric:tabular-nums}
+.stat small{min-height:1.2em;font-size:.78rem}
+
+.tabs{display:flex;gap:.3rem;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:.6rem 1.1rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
 
 .inp{width:100%;min-height:42px;padding:.5rem .75rem;border-radius:8px;border:1px solid #bfdcf3;background:#fff}
 .inp:focus{border-color:var(--accent);outline:2px solid rgba(17,96,212,.25)}
@@ -50,22 +57,39 @@ header h1{font-size:1.35rem;margin-inline-end:auto}
 .filters .inp{flex:1;min-width:180px;width:auto}
 .filters .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-.list{display:grid;gap:.6rem}
-.client{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) 100px 140px 245px;gap:.8rem;align-items:center}
-.client.off{opacity:.6}
-.who{min-width:0}
-.who h2{font-size:1.08rem}
-.who small{color:var(--muted);font-size:.85rem}
-.chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
-.chip{background:var(--soft);border-radius:6px;padding:.05rem .55rem;font-size:.8rem;font-weight:600;color:#24497f}
-.notes{color:var(--muted);font-size:.85rem;margin-top:.3rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.price b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
-.price small{color:var(--muted);font-size:.8rem}
-.pay{min-height:42px;width:100%}
-.pay.no{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.6rem .7rem;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:var(--soft);font-size:.8rem;color:#24497f;white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tfoot>tr>*{border-top:2px solid #bfdcf3;border-bottom:0;background:var(--soft);font-weight:800}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.off td{opacity:.6}
+tr.current>*{background:#eff6ff}
+tfoot tr>.current,thead tr>.current{background:#dbeafe}
+td .sub{display:block;color:var(--muted);font-size:.82rem}
+.notes{white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;gap:.25rem;flex-wrap:wrap}
+.chip{background:var(--soft);border-radius:6px;padding:.05rem .5rem;font-size:.78rem;font-weight:600;color:#24497f;white-space:nowrap}
+.acts{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.pay{min-width:112px}
 .pay.yes{background:var(--greenbg);border-color:#86efac;color:var(--green)}
-.acts{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap}
-.empty{background:#fff;border:1px dashed #bfdcf3;border-radius:10px;padding:2rem 1rem;text-align:center;color:var(--muted)}
+.pay.no{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
+.pay.future{border-style:dashed;color:var(--muted);font-weight:500}
+.debt{color:var(--red);font-size:.8rem;font-weight:700;display:block;margin-top:.2rem}
+.month-link{border:0;background:none;padding:0;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline;white-space:nowrap}
+
+.matrix th,.matrix td{text-align:center}
+.matrix tr>:first-child{position:sticky;inset-inline-start:0;z-index:1;text-align:start;min-width:140px;max-width:200px;border-inline-end:1px solid var(--line)}
+.matrix tbody tr>:first-child{background:#fff}
+.matrix .pay{min-width:92px;min-height:34px;padding:.2rem .5rem}
+.matrix td{padding:.4rem .35rem}
+
+.section-title{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:.5rem}
+.section-title h2{font-size:1.15rem}
+.section-title select{width:auto;min-width:180px}
+.hint{color:var(--muted);font-size:.85rem}
+.empty{padding:2rem 1rem;text-align:center;color:var(--muted)}
 
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
 summary{cursor:pointer;font-weight:700}
@@ -74,7 +98,7 @@ summary{cursor:pointer;font-weight:700}
 .lead small{display:block;color:var(--muted)}
 footer{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;margin-top:1rem}
 
-dialog{border:0;border-radius:12px;padding:0;width:min(500px,calc(100vw - 1.5rem));color:var(--ink);box-shadow:0 20px 40px -12px rgba(8,33,71,.35)}
+dialog{border:0;border-radius:12px;padding:0;width:min(520px,calc(100vw - 1.5rem));color:var(--ink);box-shadow:0 20px 40px -12px rgba(8,33,71,.35)}
 dialog::backdrop{background:rgba(8,33,71,.5)}
 form{padding:1.2rem;display:grid;gap:.8rem}
 form h2{font-size:1.15rem}
@@ -91,13 +115,116 @@ legend{padding:0;margin-bottom:.35rem}
 
 .toast{position:fixed;bottom:1rem;inset-inline-start:1rem;max-width:calc(100vw - 2rem);background:var(--ink);color:#fff;border-radius:8px;padding:.7rem 1rem;font-weight:600;z-index:10}
 
-@media (max-width:720px){
-  .stats{grid-template-columns:1fr 1fr}
-  .client{grid-template-columns:1fr auto}
-  .who{grid-column:1/-1}
-  .price{align-self:center}
-  .pay{width:auto;min-width:130px}
-  .acts{grid-column:1/-1;justify-content:flex-start}
+/* ---------- color and motion ---------- */
+body{background:radial-gradient(900px 500px at 100% 0,#dbeafe 0,transparent 60%),radial-gradient(800px 500px at 0 30%,#e0f2fe 0,transparent 60%),var(--bg);background-attachment:fixed}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:1.4rem 1.5rem;color:#fff;background:linear-gradient(120deg,#082147,#1160d4 45%,#0e7490 75%,#082147);background-size:250% 250%;animation:flow 14s ease infinite;box-shadow:0 18px 40px -18px rgba(17,96,212,.65);display:grid;grid-template-columns:1fr minmax(0,360px);gap:1.2rem;align-items:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09);animation:float 9s ease-in-out infinite;pointer-events:none}
+.hero::before{width:220px;height:220px;inset-inline-start:34%;top:-120px}
+.hero::after{width:150px;height:150px;inset-inline-end:-40px;bottom:-70px;animation-delay:-4s}
+.hero>*{position:relative;z-index:1}
+.hero-main{display:grid;gap:.35rem;justify-items:start}
+.hero h1{font-size:1.9rem;font-weight:800;line-height:1.15}
+.hero p{color:#e0f2fe}
+.hero .btn{margin-top:.5rem;background:#fff;color:#082147;border:0;min-height:42px;padding:.5rem 1.2rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.meter{background:rgba(8,33,71,.45);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.9rem 1.1rem;display:grid;gap:.5rem}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-weight:700}
+.meter-top b{font-size:1.7rem}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6ee7b7,#34d399);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+.stat{position:relative;overflow:hidden;border-radius:16px;border-color:transparent;box-shadow:0 6px 18px -12px rgba(8,33,71,.4);border-top:4px solid var(--tone);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 16px 28px -14px rgba(8,33,71,.45)}
+.stat i{position:absolute;inset-inline-end:.7rem;top:.7rem;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:1.2rem;background:var(--tint)}
+.stat:hover i{animation:wiggle .5s ease}
+.stat>span{padding-inline-end:42px;min-height:2.6em}
+.t-blue{--tone:#1160d4;--tint:#dbeafe}.t-violet{--tone:#6d28d9;--tint:#ede9fe}.t-green{--tone:#15803d;--tint:#dcfce7}.t-amber{--tone:#d97706;--tint:#fef3c7}.t-pink{--tone:#be185d;--tint:#fce7f3}
+
+.tabs{border:0;gap:.4rem;background:#fff;border-radius:14px;padding:.35rem;box-shadow:0 6px 18px -14px rgba(8,33,71,.5);justify-self:start;max-width:100%}
+.tabs button{border:0;margin:0;border-radius:10px;transition:background .2s,color .2s,transform .15s}
+.tabs button:hover{background:var(--soft);color:var(--ink)}
+.tabs button:active{transform:scale(.96)}
+.tabs button[aria-selected=true]{background:linear-gradient(120deg,#1160d4,#0e7490);color:#fff;box-shadow:0 8px 16px -8px rgba(17,96,212,.7)}
+
+.btn{transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 12px -8px rgba(8,33,71,.5)}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(120deg,#1160d4,#0b4aad)}
+.btn-wa{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.btn-wa:hover{background:#dcfce7}
+.btn-site{background:#eff6ff;border-color:#bfdbfe;color:#0b4aad}
+.pay.yes{background:linear-gradient(120deg,#dcfce7,#bbf7d0)}
+.pay.no{background:linear-gradient(120deg,#fef9c3,#fde68a)}
+.pay.future{background:#fff}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+
+.box{border-radius:16px;border-color:transparent;box-shadow:0 8px 24px -18px rgba(8,33,71,.55)}
+thead th{background:linear-gradient(#eaf5fe,#dbeafe)}
+tbody tr>*{transition:background .15s}
+tbody tr:hover>*{background:#f5faff}
+.matrix tbody tr:hover>:first-child{background:#f5faff}
+tr.current>*{background:#eff6ff}
+.client-cell{display:flex;gap:.7rem;align-items:flex-start}
+.avatar{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;background:var(--a);box-shadow:0 6px 12px -6px var(--a)}
+.chip.s{background:var(--c-bg);color:var(--c-ink)}
+.empty{font-size:1.05rem}
+.empty::before{content:"✨";display:block;font-size:2rem;margin-bottom:.3rem;animation:float 3s ease-in-out infinite}
+
+.chart-card{padding:1rem 1.1rem}
+.chart-card h2{font-size:1.1rem;margin-bottom:.2rem}
+.chart-scroll{overflow-x:auto}
+.chart{position:relative;min-width:620px;padding-top:2.6rem}
+.gridline{position:absolute;inset-inline:0;border-top:1px dashed var(--line);font-size:.72rem;color:var(--muted);pointer-events:none}
+.gridline span{position:absolute;inset-inline-start:0;bottom:1px}
+.plot-area{position:relative;height:190px;margin-inline-start:4.2rem}
+.chart .gridline{height:0}
+.bars{display:flex;gap:2px;height:100%;border-bottom:2px solid #bfdcf3}
+.col{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0;cursor:pointer;border-radius:8px 8px 0 0}
+.col:hover,.col:focus-visible{background:rgba(17,96,212,.07)}
+.col i{display:block;width:min(34px,70%);border-radius:4px 4px 0 0;background:#1160d4;transform-origin:bottom}
+.col.now i{background:#0b4aad;box-shadow:0 0 0 3px #bfdbfe}
+.col em{font-style:normal;font-size:.78rem;font-weight:800;margin-bottom:.25rem;white-space:nowrap}
+.col::after{content:attr(data-tip);position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:.3rem .6rem;font-size:.8rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}
+.col:hover::after,.col:focus-visible::after{opacity:1}
+.col:first-child::after{left:auto;right:0;transform:none}
+.col:last-child::after{left:0;transform:none}
+.x-axis{display:flex;gap:2px;margin-inline-start:4.2rem;padding-top:.3rem}
+.x-axis span{flex:1;text-align:center;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.x-axis span.now{color:var(--accent);font-weight:800}
+
+dialog[open]{animation:rise .3s ease}
+.auth{background:linear-gradient(135deg,#082147,#1160d4 60%,#0e7490)}
+.auth-card{box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:rise .5s ease}
+.auth-card img{animation:float 4s ease-in-out infinite}
+.toast{animation:rise .3s ease;background:linear-gradient(120deg,#082147,#1160d4);box-shadow:0 12px 24px -10px rgba(8,33,71,.6)}
+
+.enter>*,.panel.enter tbody tr{animation:rise .45s ease both}
+.panel.enter tbody tr:nth-child(2){animation-delay:.05s}.panel.enter tbody tr:nth-child(3){animation-delay:.1s}.panel.enter tbody tr:nth-child(4){animation-delay:.15s}.panel.enter tbody tr:nth-child(5){animation-delay:.2s}.panel.enter tbody tr:nth-child(n+6){animation-delay:.25s}
+.panel.enter .col i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.confetti{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:50;animation:burst .9s ease-out forwards}
+
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(10px)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tabs{justify-self:stretch}.tabs button{flex:1;padding:.55rem .25rem;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+  /* client and month-detail tables become cards */
+  .stack{overflow:visible;background:none;border:0;box-shadow:none}
+  .stack table,.stack tbody,.stack tr,.stack td{display:block}
+  .stack thead{display:none}
+  .stack tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:.6rem;padding:.4rem 0}
+  .stack td{border:0;padding:.3rem .8rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-align:end}
+  .stack td::before{content:attr(data-label);color:var(--muted);font-size:.8rem;flex:none}
+  .stack td[data-label=""]{display:block;text-align:start}
+  .stack td[data-label=""]::before{content:none}
+  .stack .chips{justify-content:flex-end}
+  .stack .acts{justify-content:flex-start}
   .two{grid-template-columns:1fr}
 }
 </style>
@@ -115,26 +242,57 @@ legend{padding:0;margin-bottom:.35rem}
 </div>
 
 <div class="wrap" id="app" hidden>
-  <header>
-    <img src="brand/logo-icon.svg?v=2" alt="" width="36" height="36">
-    <h1>הלקוחות שלי</h1>
-    <button type="button" class="btn btn-primary" data-act="new">+ לקוח חדש</button>
+  <header class="hero">
+    <div class="hero-main">
+      <p id="hello">שלום 👋</p>
+      <h1>ניהול לקוחות</h1>
+      <p id="hero-date"></p>
+      <button type="button" class="btn" data-act="new">➕ לקוח חדש</button>
+    </div>
+    <div class="meter">
+      <div class="meter-top"><span id="meter-label">הגבייה החודש</span><b id="meter-pct">0%</b></div>
+      <div class="track" aria-hidden="true"><i id="meter-bar"></i></div>
+      <p id="meter-text"></p>
+    </div>
   </header>
 
   <section class="stats" aria-label="סיכום">
-    <div class="stat"><span>לקוחות פעילים</span><b id="s-count">0</b></div>
-    <div class="stat"><span>סה״כ מנויים בחודש</span><b id="s-mrr">0 ₪</b></div>
-    <div class="stat"><span id="s-paid-label">נגבה החודש</span><b id="s-paid">0 ₪</b></div>
-    <div class="stat"><span>נשאר לגבות</span><b id="s-due">0 ₪</b></div>
+    <div class="stat t-blue"><i aria-hidden="true">👥</i><span>לקוחות פעילים</span><b id="s-count">0</b><small id="s-count-sub"></small></div>
+    <div class="stat t-violet"><i aria-hidden="true">🔁</i><span>מנויים בחודש</span><b id="s-mrr">0 ₪</b><small id="s-mrr-sub"></small></div>
+    <div class="stat t-green"><i aria-hidden="true">💰</i><span id="s-paid-label">נכנס החודש</span><b id="s-paid">0 ₪</b><small id="s-paid-sub"></small></div>
+    <div class="stat t-amber"><i aria-hidden="true">⏳</i><span>נשאר לגבות החודש</span><b id="s-due">0 ₪</b><small id="s-due-sub"></small></div>
+    <div class="stat t-pink"><i aria-hidden="true">🏆</i><span>סה״כ הכנסות</span><b id="s-total">0 ₪</b><small>מנובמבר 2026</small></div>
   </section>
 
-  <div class="filters">
-    <input class="inp" id="search" type="search" placeholder="חיפוש לקוח..." aria-label="חיפוש לקוח">
-    <button type="button" class="btn" data-filter="all" aria-pressed="true">כולם</button>
-    <button type="button" class="btn" data-filter="unpaid" aria-pressed="false">לא שילמו</button>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="clients" aria-selected="true">👥 לקוחות</button>
+    <button type="button" role="tab" data-tab="matrix" aria-selected="false">🗓️ מעקב חודשי</button>
+    <button type="button" role="tab" data-tab="income" aria-selected="false">📈 הכנסות</button>
   </div>
 
-  <main class="list" id="list"></main>
+  <section class="panel" id="tab-clients" role="tabpanel">
+    <div class="filters">
+      <input class="inp" id="search" type="search" placeholder="חיפוש לקוח..." aria-label="חיפוש לקוח">
+      <button type="button" class="btn" data-filter="all" aria-pressed="true">כולם</button>
+      <button type="button" class="btn" data-filter="unpaid" aria-pressed="false">חייבים</button>
+    </div>
+    <div id="clients"></div>
+  </section>
+
+  <section class="panel" id="tab-matrix" role="tabpanel" hidden>
+    <p class="hint">לחיצה על משבצת מסמנת שהלקוח שילם על אותו חודש. לחיצה נוספת מבטלת.</p>
+    <div id="matrix"></div>
+  </section>
+
+  <section class="panel" id="tab-income" role="tabpanel" hidden>
+    <div id="chart"></div>
+    <div id="summary"></div>
+    <div class="section-title">
+      <h2>פירוט חודש</h2>
+      <select class="inp" id="month-select" aria-label="בחירת חודש"></select>
+    </div>
+    <div id="detail"></div>
+  </section>
 
   <details id="leads" hidden>
     <summary>פניות חדשות מהאתר (<span id="leads-count">0</span>)</summary>
@@ -159,9 +317,12 @@ legend{padding:0;margin-bottom:.35rem}
     </div>
     <div class="two">
       <label>טלפון<input class="inp" id="f-phone" type="tel" dir="ltr" style="text-align:right"></label>
-      <label>תשלום (₪)<input class="inp" id="f-price" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>קישור לאתר שלו<input class="inp" id="f-site" dir="ltr" inputmode="url" placeholder="https://"></label>
     </div>
-    <label>קישור לאתר שלו<input class="inp" id="f-site" dir="ltr" inputmode="url" placeholder="https://"></label>
+    <div class="two">
+      <label>תשלום (₪)<input class="inp" id="f-price" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>לקוח מחודש<select class="inp" id="f-start"></select></label>
+    </div>
     <fieldset>
       <legend>שירותים</legend>
       <div class="checks" id="f-services"></div>
@@ -182,13 +343,17 @@ legend{padding:0;margin-bottom:.35rem}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
-/* same storage key as the previous admin page, so existing clients and payments carry over.
+/* same storage key as the previous admin pages, so existing clients and payments carry over.
    fields this page does not show (prospects, tasks, notes) are kept untouched in storage. */
 const KEY='netvibe_admin_db_v2', OLD_KEY='netvibe_admin_db_v1';
+const START='2026-11'; /* first month of the monthly tables */
 const SERVICES={LANDING:'דף נחיתה',WEBSITE:'אתר תדמית',VIDEO:'סרטון פרסומת',VIDEO2:'2 סרטוני פרסומת',CARD:'כרטיס ביקור',LOGO:'לוגו',LOGO_ANIM:'לוגו + אנימציה',DESIGN:'פוסטר / באנר',OTHER:'אחר'};
+/* icon, chip background, chip text */
+const SERVICE_STYLE={LANDING:['🚀','#dbeafe','#1e40af'],WEBSITE:['🌐','#ede9fe','#5b21b6'],VIDEO:['🎬','#fce7f3','#9d174d'],VIDEO2:['🎬','#fce7f3','#9d174d'],CARD:['💳','#fef3c7','#92400e'],LOGO:['✨','#ccfbf1','#115e59'],LOGO_ANIM:['💫','#cffafe','#155e75'],DESIGN:['🎨','#ffedd5','#9a3412'],OTHER:['📌','#e2e8f0','#334155']};
+const AVATARS=['#1160d4','#6d28d9','#be185d','#0f766e','#c2410c','#15803d','#0369a1','#a21caf'];
 const LEAD_SERVICE={landing:'LANDING',website:'WEBSITE',video:'VIDEO',video1:'VIDEO',video2:'VIDEO2',card:'CARD',logo:'LOGO',logoanim:'LOGO_ANIM',design:'DESIGN',other:'OTHER'};
 
-let S, broken=false, filter='all', LEADS=[], pendingLead=null;
+let S, broken=false, filter='all', tab='clients', selMonth=null, LEADS=[], pendingLead=null;
 const leadSources={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -196,8 +361,18 @@ const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)
 const money=n=>(Number(n)||0).toLocaleString('he-IL')+' ₪';
 const sum=(arr,f)=>arr.reduce((s,x)=>s+(Number(f(x))||0),0);
 const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const monthKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const today=()=>{const d=new Date();return monthKey(d)+'-'+pad(d.getDate())};
 const thisMonth=()=>today().slice(0,7);
+const addMonths=(k,n)=>{const [y,m]=k.split('-').map(Number);return monthKey(new Date(y,m-1+n,1))};
+const monthDate=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1)};
+const monthName=k=>monthDate(k).toLocaleDateString('he-IL',{month:'long',year:'numeric'});
+const monthShort=k=>monthDate(k).toLocaleDateString('he-IL',{month:'short'})+' '+k.slice(2,4);
+const fmtDate=s=>{const d=new Date(s+'T00:00');return isNaN(d)?'':d.toLocaleDateString('he-IL')};
+const maxKey=(a,b)=>a>b?a:b;
+function range(from,to){const out=[];for(let m=from;m<=to;m=addMonths(m,1))out.push(m);return out}
+/* at least a full year from START, and always up to the current month */
+const months=()=>range(START,maxKey(addMonths(START,11),thisMonth()));
 function waLink(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('0'))d='972'+d.slice(1);else if(!d.startsWith('972'))d='972'+d;return 'https://wa.me/'+d}
 function siteUrl(s){
   s=String(s||'').trim();if(!s)return '';
@@ -211,7 +386,13 @@ function normalize(o){
   o.clients=Array.isArray(o.clients)?o.clients:[];
   o.payments=Array.isArray(o.payments)?o.payments:[];
   o.leadMeta=o.leadMeta||{};
-  o.clients.forEach(c=>{if(!Array.isArray(c.services))c.services=c.service?[c.service]:[]});
+  o.clients.forEach(c=>{
+    if(!Array.isArray(c.services))c.services=c.service?[c.service]:[];
+    if(!c.startMonth){
+      const d=new Date(c.createdAt||NaN);
+      c.startMonth=isNaN(d)?START:maxKey(monthKey(d),START);
+    }
+  });
   return o;
 }
 function migrateV1(o){
@@ -219,7 +400,7 @@ function migrateV1(o){
   const clients=(o.clients||[]).map(c=>{
     const id=c.id||uid('c'),price=Number(c.price)||0;
     if(c.paidThisMonth)payments.push({id:uid('p'),clientId:id,amount:price,date:today(),month:thisMonth(),note:''});
-    return{id,name:c.name||'',business:c.business||'',phone:c.phone||'',service:price===700?'WEBSITE':price===500?'LANDING':'OTHER',price,billing:'MONTHLY',status:c.status||'ACTIVE',notes:c.notes||''};
+    return{id,name:c.name||'',business:c.business||'',phone:c.phone||'',service:price===700?'WEBSITE':price===500?'LANDING':'OTHER',price,billing:'MONTHLY',status:c.status||'ACTIVE',notes:c.notes||'',createdAt:c.createdAt};
   });
   return Object.assign({},o,{clients,payments});
 }
@@ -243,49 +424,196 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTim
 /* ---------- logic ---------- */
 const isActive=c=>c.status!=='PAUSED'&&c.status!=='CANCELLED';
 const isOnce=c=>c.billing==='ONCE';
-/* monthly clients: a payment for the current month. one-time clients: any payment */
-const paymentsOf=c=>S.payments.filter(p=>p.clientId===c.id&&(isOnce(c)||p.month===thisMonth()));
-const isPaid=c=>paymentsOf(c).length>0;
-const owes=c=>isActive(c)&&Number(c.price)>0&&!isPaid(c);
+const title=c=>c.business||c.name||'ללא שם';
+const clientPayments=c=>S.payments.filter(p=>p.clientId===c.id);
+/* was the client being billed in month m? (inactive periods are not billed) */
+const activeIn=(c,m)=>(isActive(c)||(!!c.inactiveFrom&&m<c.inactiveFrom))&&!(c.gaps||[]).some(([from,to])=>m>=from&&m<to);
+/* one client in one month: paid / due / none.
+   a one-time charge is due only in the client's first month, until any payment exists */
+function cell(c,m){
+  const pays=S.payments.filter(p=>p.clientId===c.id&&p.month===m);
+  if(pays.length)return{state:'paid',amount:sum(pays,p=>p.amount),pays};
+  const price=Number(c.price)||0;
+  const due=price>0&&m>=c.startMonth&&activeIn(c,m)&&(!isOnce(c)||(m===c.startMonth&&!clientPayments(c).length));
+  return{state:due?'due':'none',amount:due?price:0,pays};
+}
+/* unpaid months before the current one */
+const oldDebts=c=>range(START,addMonths(thisMonth(),-1)).map(m=>cell(c,m)).filter(x=>x.state==='due');
+function monthStats(m){
+  const pays=S.payments.filter(p=>p.month===m);
+  const billingOf=p=>(S.clients.find(c=>c.id===p.clientId)||p).billing;
+  const once=sum(pays.filter(p=>billingOf(p)==='ONCE'),p=>p.amount),total=sum(pays,p=>p.amount);
+  const dues=S.clients.map(c=>cell(c,m)).filter(x=>x.state==='due');
+  const paidCount=new Set(pays.map(p=>p.clientId)).size;
+  return{m,once,monthly:total-once,total,due:sum(dues,x=>x.amount),paidCount,count:paidCount+dues.length};
+}
 
 /* ---------- render ---------- */
 function render(){
-  const active=S.clients.filter(isActive);
-  $('s-count').textContent=active.length;
-  $('s-mrr').textContent=money(sum(active.filter(c=>!isOnce(c)),c=>c.price));
-  $('s-paid').textContent=money(sum(S.payments.filter(p=>p.month===thisMonth()),p=>p.amount));
-  $('s-paid-label').textContent='נגבה ב'+new Date().toLocaleDateString('he-IL',{month:'long'});
-  $('s-due').textContent=money(sum(S.clients.filter(owes),c=>c.price));
+  renderStats();renderClients();renderMatrix();renderIncome();renderLeads();
+}
+function renderStats(){
+  const cur=thisMonth(),now=monthStats(cur);
+  const active=S.clients.filter(isActive),monthly=active.filter(c=>!isOnce(c)&&Number(c.price)>0);
+  const debt=sum(S.clients.flatMap(oldDebts),x=>x.amount);
+  const monthWord=monthDate(cur).toLocaleDateString('he-IL',{month:'long'}),hour=new Date().getHours();
+  $('hello').textContent=(hour<5?'לילה טוב 🌙':hour<12?'בוקר טוב ☀️':hour<18?'צהריים טובים 👋':'ערב טוב 🌆');
+  $('hero-date').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const expected=now.total+now.due,pct=expected?Math.round(now.total/expected*100):0;
+  $('meter-label').textContent='הגבייה ב'+monthWord;
+  countTo($('meter-pct'),pct,n=>n+'%');
+  $('meter-bar').style.width=pct+'%';
+  $('meter-text').textContent=!expected?'עדיין אין חיובים החודש':now.due?`נכנסו ${money(now.total)} מתוך ${money(expected)}`:`כל הכבוד! ${money(now.total)} נגבו במלואם 🎉`;
+  countTo($('s-count'),active.length,String);
+  $('s-count-sub').textContent=S.clients.length>active.length?(S.clients.length-active.length)+' לא פעילים':'';
+  countTo($('s-mrr'),sum(monthly,c=>c.price),money);
+  $('s-mrr-sub').textContent=monthly.length+' לקוחות חודשיים';
+  $('s-paid-label').textContent='נכנס ב'+monthWord;
+  countTo($('s-paid'),now.total,money);
+  $('s-paid-sub').textContent=now.paidCount+' מתוך '+now.count+' שילמו';
+  countTo($('s-due'),now.due,money);
+  $('s-due-sub').textContent=debt?'+ '+money(debt)+' מחודשים קודמים':'';
+  countTo($('s-total'),sum(S.payments.filter(p=>p.month>=START),p=>p.amount),money);
+}
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* animate a number from its previous value; the timeout guarantees the final value */
+function countTo(el,to,fmt){
+  const from=Number(el.dataset.v)||0;el.dataset.v=to;
+  cancelAnimationFrame(el.raf);clearTimeout(el.done);
+  if(from===to||calm()||document.hidden){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700));el.textContent=fmt(Math.round(from+(to-from)*(1-Math.pow(1-k,3))));if(k<1)el.raf=requestAnimationFrame(step);else el.textContent=fmt(to)};
+  el.raf=requestAnimationFrame(step);
+  el.done=setTimeout(()=>{cancelAnimationFrame(el.raf);el.textContent=fmt(to)},800);
+}
+/* replay the entrance animation, then drop the class so later re-renders stay still */
+let enterTimer;
+function enter(){
+  const p=$('tab-'+tab);p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');
+  clearTimeout(enterTimer);enterTimer=setTimeout(()=>p.classList.remove('enter'),1000);
+}
+function confetti(x,y){
+  if(calm())return;
+  for(let i=0;i<26;i++){
+    const p=document.createElement('span');p.className='confetti';
+    const a=Math.random()*Math.PI*2,r=50+Math.random()*90;
+    p.style.cssText=`left:${x}px;top:${y}px;background:${['#34d399','#1160d4','#f59e0b','#ec4899','#8b5cf6'][i%5]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+40}px`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1000);
+  }
+}
+function avatar(c){
+  const key=String(c.id);let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+  return `<span class="avatar" style="--a:${AVATARS[h%AVATARS.length]}" aria-hidden="true">${esc(Array.from(title(c).trim())[0]||'?')}</span>`;
+}
+function payButton(c,m,label){
+  const x=cell(c,m);
+  if(x.state==='none')return '<span class="muted">—</span>';
+  const paid=x.state==='paid',future=!paid&&m>thisMonth();
+  const text=label?label(paid,future,x):paid?'✓ '+money(x.amount):future?money(x.amount):'לא שילם';
+  return `<button type="button" class="btn pay ${paid?'yes':future?'future':'no'}" data-act="pay" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${paid}" aria-label="${esc(title(c))}, ${esc(monthName(m))}: ${paid?'שולם':'לא שולם'}">${text}</button>`;
+}
+const chip=k=>{const [icon,bg,ink]=SERVICE_STYLE[k]||SERVICE_STYLE.OTHER;return `<span class="chip s" style="--c-bg:${bg};--c-ink:${ink}">${icon} ${esc(SERVICES[k]||k)}</span>`};
+const chips=c=>c.services.length?`<div class="chips">${c.services.map(chip).join('')}</div>`:'<span class="muted">—</span>';
+const sorted=()=>[...S.clients].sort((a,b)=>(!isActive(a)-!isActive(b))||title(a).localeCompare(title(b),'he'));
+const emptyBox=text=>`<div class="box empty">${esc(text)}</div>`;
+const NO_CLIENTS='אין עדיין לקוחות. לחצו על ״+ לקוח חדש״.';
 
-  const q=$('search').value.trim().toLowerCase();
-  const rank=c=>!isActive(c)?2:owes(c)?0:1;
-  const rows=S.clients
-    .filter(c=>(filter==='all'||owes(c))&&(!q||[c.business,c.name,c.phone,c.site].join(' ').toLowerCase().includes(q)))
-    .sort((a,b)=>rank(a)-rank(b)||String(a.business).localeCompare(String(b.business),'he'));
+function renderClients(){
+  const q=$('search').value.trim().toLowerCase(),cur=thisMonth();
+  const owes=c=>cell(c,cur).state==='due'||oldDebts(c).length>0;
+  const rows=sorted().filter(c=>(filter==='all'||owes(c))&&(!q||[c.business,c.name,c.phone,c.site].join(' ').toLowerCase().includes(q)));
+  if(!rows.length){$('clients').innerHTML=emptyBox(!S.clients.length?NO_CLIENTS:q?'לא נמצאו לקוחות.':'אין חובות. כולם שילמו 🎉');return}
+  $('clients').innerHTML=`<div class="box stack"><table>
+    <thead><tr><th scope="col">לקוח</th><th scope="col">שירותים</th><th scope="col">תשלום</th><th scope="col">לקוח מ־</th><th scope="col">שילם עד היום</th><th scope="col">החודש</th><th scope="col"><span class="muted">פעולות</span></th></tr></thead>
+    <tbody>${rows.map(c=>{
+      const site=siteUrl(c.site),wa=waLink(c.phone),debts=oldDebts(c);
+      /* a one-time client is settled by any payment, whatever its month */
+      const settled=isOnce(c)&&clientPayments(c).length&&cell(c,cur).state!=='paid';
+      const status=settled?'<span class="chip">✓ שולם</span>'
+        :isOnce(c)&&cell(c,cur).state==='none'&&isActive(c)&&Number(c.price)>0&&c.startMonth<cur
+          ?'<span class="muted">—</span>'
+          :payButton(c,cur,paid=>paid?'✓ שילם':'לא שילם');
+      return `<tr class="${isActive(c)?'':'off'}">
+        <td data-label=""><div class="client-cell">${avatar(c)}<div><b>${esc(title(c))}</b>${isActive(c)?'':' <span class="chip">לא פעיל</span>'}
+          <span class="sub">${esc(c.business?c.name:'')}${c.phone?` <span class="ltr">${esc(c.phone)}</span>`:''}</span>
+          ${c.notes?`<span class="sub notes">${esc(c.notes)}</span>`:''}</div></div></td>
+        <td data-label="שירותים">${chips(c)}</td>
+        <td data-label="תשלום" class="num"><div><b>${money(c.price)}</b><span class="sub">${isOnce(c)?'חד-פעמי':'לחודש'}</span></div></td>
+        <td data-label="לקוח מ־" class="num">${esc(monthShort(c.startMonth))}</td>
+        <td data-label="שילם עד היום" class="num">${money(sum(clientPayments(c).filter(p=>p.month>=START),p=>p.amount))}</td>
+        <td data-label="החודש"><div>${status}${debts.length?`<span class="debt">חוב קודם: ${money(sum(debts,x=>x.amount))}</span>`:''}</div></td>
+        <td data-label=""><div class="acts">
+          ${site?`<a class="btn btn-site" href="${esc(site)}" target="_blank" rel="noopener">🔗 לאתר</a>`:''}
+          ${wa?`<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ</a>`:''}
+          <button type="button" class="btn" data-act="edit" data-id="${esc(c.id)}">✏️ עריכה</button>
+        </div></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
 
-  $('list').innerHTML=rows.map(c=>{
-    const paid=isPaid(c),site=siteUrl(c.site),wa=waLink(c.phone),id=esc(c.id);
-    const pay=Number(c.price)>0&&(isActive(c)||paid)
-      ?`<button type="button" class="btn pay ${paid?'yes':'no'}" data-act="pay" data-id="${id}" aria-pressed="${paid}" title="לחיצה משנה את הסטטוס">${paid?(isOnce(c)?'✓ שולם':'✓ שילם החודש'):'לא שילם'}</button>`
-      :'<span></span>';
-    return `<article class="client ${isActive(c)?'':'off'}">
-      <div class="who">
-        <h2>${esc(c.business||c.name)}</h2>
-        <small>${esc(c.business?c.name:'')}${c.phone?` ${c.name&&c.business?'·':''} <span class="ltr">${esc(c.phone)}</span>`:''}${isActive(c)?'':' · לא פעיל'}</small>
-        <div class="chips">${c.services.map(k=>`<span class="chip">${esc(SERVICES[k]||k)}</span>`).join('')}</div>
-        ${c.notes?`<div class="notes">${esc(c.notes)}</div>`:''}
-      </div>
-      <div class="price"><b>${money(c.price)}</b><small>${isOnce(c)?'חד-פעמי':'לחודש'}</small></div>
-      ${pay}
-      <div class="acts">
-        ${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">לאתר</a>`:''}
-        ${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">וואטסאפ</a>`:''}
-        <button type="button" class="btn" data-act="edit" data-id="${id}">עריכה</button>
-      </div>
-    </article>`;
-  }).join('')||`<div class="empty">${!S.clients.length?'אין עדיין לקוחות. לחצו על ״+ לקוח חדש״.':q?'לא נמצאו לקוחות.':'כולם שילמו 🎉'}</div>`;
+function renderMatrix(){
+  if(!S.clients.length){$('matrix').innerHTML=emptyBox(NO_CLIENTS);return}
+  const ms=months(),cur=thisMonth(),cls=m=>m===cur?'current':'';
+  const keep=$('matrix').firstElementChild,scroll=keep?keep.scrollLeft:0;
+  const list=sorted();
+  $('matrix').innerHTML=`<div class="box matrix"><table>
+    <thead><tr><th scope="col">לקוח</th>${ms.map(m=>`<th scope="col" class="${cls(m)}">${esc(monthShort(m))}</th>`).join('')}<th scope="col">סה״כ</th></tr></thead>
+    <tbody>${list.map(c=>`<tr class="${isActive(c)?'':'off'}"><th scope="row">${esc(title(c))}<span class="hint" style="display:block;font-weight:400">${money(c.price)} ${isOnce(c)?'חד-פעמי':'לחודש'}</span></th>
+      ${ms.map(m=>`<td>${payButton(c,m)}</td>`).join('')}
+      <td class="num"><b>${money(sum(clientPayments(c).filter(p=>p.month>=START),p=>p.amount))}</b></td></tr>`).join('')}</tbody>
+    <tfoot><tr><th scope="row">נכנס בחודש</th>${ms.map(m=>`<td class="num ${cls(m)}">${money(monthStats(m).total)}</td>`).join('')}<td class="num">${money(sum(S.payments.filter(p=>p.month>=START),p=>p.amount))}</td></tr></tfoot>
+  </table></div>`;
+  $('matrix').firstElementChild.scrollLeft=scroll;
+}
 
-  renderLeads();
+function renderIncome(){
+  const ms=months(),cur=thisMonth();
+  if(!selMonth||!ms.includes(selMonth))selMonth=ms.includes(cur)?cur:START;
+  const stats=ms.map(monthStats),past=stats.filter(s=>s.m<=cur);
+  renderChart(stats,cur);
+  $('summary').innerHTML=`<div class="box"><table>
+    <thead><tr><th scope="col">חודש</th><th scope="col">שילמו</th><th scope="col">ממנויים</th><th scope="col">חד-פעמי</th><th scope="col">סה״כ הכנסות</th><th scope="col">נשאר לגבות</th></tr></thead>
+    <tbody>${stats.map(s=>{
+      const future=s.m>cur;
+      return `<tr class="${s.m===cur?'current':''}"><th scope="row"><button type="button" class="month-link" data-act="month" data-month="${s.m}">${esc(monthName(s.m))}</button></th>
+        <td class="num">${s.count?s.paidCount+' מתוך '+s.count:'—'}</td><td class="num">${money(s.monthly)}</td><td class="num">${money(s.once)}</td>
+        <td class="num"><b>${money(s.total)}</b></td>
+        <td class="num">${future?`<span class="muted">${s.due?'צפוי '+money(s.due):'—'}</span>`:s.due?`<b style="color:var(--amber)">${money(s.due)}</b>`:'—'}</td></tr>`;
+    }).join('')}</tbody>
+    <tfoot><tr><th scope="row">סה״כ</th><td></td><td class="num">${money(sum(stats,s=>s.monthly))}</td><td class="num">${money(sum(stats,s=>s.once))}</td><td class="num">${money(sum(stats,s=>s.total))}</td><td class="num">${money(sum(past,s=>s.due))}</td></tr></tfoot>
+  </table></div>`;
+  $('month-select').innerHTML=ms.map(m=>`<option value="${m}" ${m===selMonth?'selected':''}>${esc(monthName(m))}</option>`).join('');
+  renderDetail();
+}
+/* one series (income per month); the table below it is the table view */
+function renderChart(stats,cur){
+  const top=Math.max(...stats.map(s=>s.total),0);
+  const p=Math.pow(10,Math.floor(Math.log10(top||1000)));
+  const max=[1,2,2.5,5,10].map(k=>k*p).find(v=>v>=(top||1000));
+  const keep=$('chart').querySelector('.chart-scroll'),scroll=keep?keep.scrollLeft:0;
+  $('chart').innerHTML=`<div class="box chart-card"><h2>הכנסות לפי חודש</h2><p class="hint">לחיצה על חודש מציגה את הפירוט שלו</p>
+    <div class="chart-scroll"><div class="chart"><div class="plot-area">
+      ${[1,.5].map(k=>`<div class="gridline" style="bottom:${k*100}%;margin-inline-start:-4.2rem"><span>${money(max*k)}</span></div>`).join('')}
+      <div class="bars">${stats.map(s=>{
+        const label=s.total&&(s.m===cur||s.total===top);
+        return `<button type="button" class="col ${s.m===cur?'now':''}" data-act="month" data-month="${s.m}" data-tip="${esc(monthShort(s.m))}: ${money(s.total)}" aria-label="${esc(monthName(s.m))}: ${money(s.total)}">${label?`<em>${money(s.total)}</em>`:''}<i style="height:${s.total/max*100}%;${s.total?'min-height:4px':''}"></i></button>`;
+      }).join('')}</div></div>
+      <div class="x-axis" aria-hidden="true">${stats.map(s=>`<span class="${s.m===cur?'now':''}">${esc(monthShort(s.m))}</span>`).join('')}</div>
+    </div></div></div>`;
+  $('chart').querySelector('.chart-scroll').scrollLeft=scroll;
+}
+function renderDetail(){
+  const m=selMonth,future=m>thisMonth();
+  const rows=sorted().map(c=>({c,x:cell(c,m)})).filter(r=>r.x.state!=='none');
+  /* payments of clients that were deleted stay in the history */
+  const orphans=S.payments.filter(p=>p.month===m&&!S.clients.some(c=>c.id===p.clientId));
+  if(!rows.length&&!orphans.length){$('detail').innerHTML=emptyBox('אין תשלומים או חיובים בחודש הזה.');return}
+  const dates=pays=>pays.map(p=>fmtDate(p.date)).filter(Boolean).join(', ')||'—';
+  $('detail').innerHTML=`<div class="box stack"><table>
+    <thead><tr><th scope="col">לקוח</th><th scope="col">שירותים</th><th scope="col">סוג</th><th scope="col">סכום</th><th scope="col">סומן בתאריך</th><th scope="col">סטטוס</th></tr></thead>
+    <tbody>${rows.map(({c,x})=>`<tr><td data-label="לקוח"><b>${esc(title(c))}</b></td><td data-label="שירותים">${chips(c)}</td><td data-label="סוג">${isOnce(c)?'חד-פעמי':'חודשי'}</td>
+      <td data-label="סכום" class="num"><b>${money(x.amount)}</b></td><td data-label="סומן בתאריך" class="num">${esc(dates(x.pays))}</td>
+      <td data-label="סטטוס">${payButton(c,m,paid=>paid?'✓ שילם':future?'טרם שולם':'לא שילם')}</td></tr>`).join('')}
+    ${orphans.map(p=>`<tr class="off"><td data-label="לקוח"><b>${esc(p.clientName||'לקוח שנמחק')}</b></td><td data-label="שירותים">—</td><td data-label="סוג">${p.billing==='ONCE'?'חד-פעמי':'חודשי'}</td><td data-label="סכום" class="num"><b>${money(p.amount)}</b></td><td data-label="סומן בתאריך" class="num">${esc(dates([p]))}</td><td data-label="סטטוס"><span class="chip">נמחק</span></td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderLeads(){
   const list=LEADS.filter(l=>{const m=S.leadMeta[l.key]||{};return !m.handled&&!m.hidden});
@@ -305,7 +633,7 @@ function renderLeads(){
 let editId=null;
 function openClient(c,prefill){
   editId=c?c.id:null;pendingLead=prefill?prefill.key:null;
-  const d=c||Object.assign({business:'',name:'',phone:'',price:'',site:'',services:[],notes:'',billing:'MONTHLY',status:'ACTIVE'},prefill);
+  const d=c||Object.assign({business:'',name:'',phone:'',price:'',site:'',services:[],notes:'',billing:'MONTHLY',status:'ACTIVE',startMonth:maxKey(thisMonth(),START)},prefill);
   $('dlg-title').textContent=c?'עריכת לקוח':'לקוח חדש';
   $('f-business').value=d.business||(c?d.name:'')||'';
   $('f-name').value=d.name||'';
@@ -315,6 +643,8 @@ function openClient(c,prefill){
   $('f-notes').value=d.notes||'';
   $('f-once').checked=d.billing==='ONCE';
   $('f-active').checked=isActive(d);
+  const opts=months();if(!opts.includes(d.startMonth))opts.push(d.startMonth);
+  $('f-start').innerHTML=opts.sort().map(m=>`<option value="${esc(m)}" ${m===d.startMonth?'selected':''}>${esc(monthName(m))}</option>`).join('');
   $('f-services').innerHTML=Object.keys(SERVICES).map(k=>`<label class="check"><input type="checkbox" value="${k}" ${d.services.includes(k)?'checked':''}>${esc(SERVICES[k])}</label>`).join('');
   $('f-delete').hidden=!c;
   $('dlg').showModal();$('f-business').focus();
@@ -323,46 +653,79 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const rawSite=$('f-site').value.trim(),site=siteUrl(rawSite);
   if(rawSite&&!site){alert('הקישור לאתר לא תקין');$('f-site').focus();return}
-  const old=S.clients.find(c=>c.id===editId),on=$('f-active').checked;
+  const old=S.clients.find(c=>c.id===editId),on=$('f-active').checked,cur=thisMonth();
   const services=[...$('f-services').querySelectorAll('input:checked')].map(i=>i.value);
   const data={
     business:$('f-business').value.trim(),name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),
     price:Math.max(0,Number($('f-price').value)||0),site,services,service:services[0]||'OTHER',
-    notes:$('f-notes').value.trim(),billing:$('f-once').checked?'ONCE':'MONTHLY',
+    startMonth:$('f-start').value,notes:$('f-notes').value.trim(),billing:$('f-once').checked?'ONCE':'MONTHLY',
     status:old&&isActive(old)===on?old.status:on?'ACTIVE':'PAUSED'
   };
-  if(old)Object.assign(old,data);
-  else S.clients.push(Object.assign({id:uid('c'),createdAt:new Date().toISOString()},data));
+  if(old){
+    const was=isActive(old);
+    /* stop billing from this month (or next month if this one is already paid) */
+    if(was&&!on)data.inactiveFrom=cell(old,cur).state==='paid'?addMonths(cur,1):cur;
+    /* back to active: the months in between are not owed */
+    if(!was&&on){
+      const from=old.inactiveFrom||data.startMonth;
+      if(from<cur)data.gaps=[...(old.gaps||[]),[from,cur]];
+      delete old.inactiveFrom;
+    }
+    Object.assign(old,data);
+  }else{
+    if(!on)data.inactiveFrom=data.startMonth;
+    S.clients.push(Object.assign({id:uid('c'),createdAt:new Date().toISOString()},data));
+  }
   if(pendingLead)S.leadMeta[pendingLead]=Object.assign({},S.leadMeta[pendingLead],{handled:true});
   save();render();$('dlg').close();
 });
 
 /* ---------- actions ---------- */
-function togglePaid(c){
-  const found=paymentsOf(c),name=c.business||c.name;
-  if(found.length){
-    if(!confirm(`לסמן ש${name} לא שילם? רישום התשלום (${money(sum(found,p=>p.amount))}) יימחק.`))return;
-    const ids=new Set(found.map(p=>p.id));
+function togglePaid(c,m,from){
+  const x=cell(c,m),box=from.getBoundingClientRect(),panel=from.closest('.panel');
+  let celebrate=false;
+  if(x.state==='paid'){
+    if(!confirm(`לבטל את התשלום של ${title(c)} על ${monthName(m)} (${money(x.amount)})?`))return;
+    const ids=new Set(x.pays.map(p=>p.id));
     S.payments=S.payments.filter(p=>!ids.has(p.id));
-  }else{
-    S.payments.push({id:uid('p'),clientId:c.id,amount:Number(c.price)||0,date:today(),month:thisMonth(),note:''});
-    toast(`נרשם תשלום מ${name}`);
+  }else if(x.state==='due'){
+    if(m>thisMonth()&&!confirm(`לסמן תשלום מראש של ${title(c)} על ${monthName(m)}?`))return;
+    S.payments.push({id:uid('p'),clientId:c.id,amount:x.amount,date:today(),month:m,note:''});
+    toast(`🎉 נרשם תשלום: ${title(c)}, ${monthName(m)}`);
+    celebrate=true;
   }
   save();render();
+  if(celebrate){
+    confetti(box.left+box.width/2,box.top+box.height/2);
+    const again=[...(panel?panel.querySelectorAll('[data-act=pay]'):[])].find(b=>b.dataset.id===c.id&&b.dataset.month===m);
+    if(again)again.classList.add('pop');
+  }
+}
+function showTab(t){
+  tab=t;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ['clients','matrix','income'].forEach(k=>$('tab-'+k).hidden=k!==t);
+  enter();
+  if(t==='matrix'){const th=document.querySelector('.matrix thead .current');if(th)th.scrollIntoView({block:'nearest',inline:'nearest'})}
 }
 document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){showTab(t.dataset.tab);return}
   const f=e.target.closest('[data-filter]');
-  if(f){filter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===f));render();return}
+  if(f){filter=f.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===f));renderClients();return}
   const el=e.target.closest('[data-act]');if(!el)return;
   const id=el.dataset.id,c=S.clients.find(x=>x.id===id);
   switch(el.dataset.act){
     case 'new':openClient();break;
     case 'edit':if(c)openClient(c);break;
-    case 'pay':if(c)togglePaid(c);break;
+    case 'pay':if(c)togglePaid(c,el.dataset.month,el);break;
+    case 'month':selMonth=el.dataset.month;renderIncome();$('month-select').scrollIntoView({behavior:'smooth',block:'start'});break;
     case 'close':$('dlg').close();break;
     case 'delete':{
-      const t=S.clients.find(x=>x.id===editId);
-      if(t&&confirm(`למחוק את ${t.business||t.name}?`)){S.clients=S.clients.filter(x=>x!==t);save();render();$('dlg').close()}
+      const d=S.clients.find(x=>x.id===editId);
+      if(d&&confirm(`למחוק את ${title(d)}? התשלומים שנרשמו יישארו בהכנסות.`)){
+        clientPayments(d).forEach(p=>{p.clientName=title(d);p.billing=d.billing});
+        S.clients=S.clients.filter(x=>x!==d);save();render();$('dlg').close();
+      }
       break}
     case 'lead-add':{
       const l=LEADS.find(x=>x.key===id);if(!l)break;
@@ -389,12 +752,15 @@ $('import-file').addEventListener('change',async e=>{
     S=normalize(o);broken=false;save();render();toast('הנתונים שוחזרו');
   }catch(err){toast('הקובץ אינו גיבוי תקין')}
 });
-$('search').addEventListener('input',render);
+$('search').addEventListener('input',renderClients);
+$('month-select').addEventListener('change',e=>{selMonth=e.target.value;renderDetail()});
 window.addEventListener('storage',()=>{load();render()});
 /* refresh paid status if the tab stays open into a new month */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
 /* ---------- bridge for the Firebase module ---------- */
+/* called once the app becomes visible: count up from zero and animate in */
+window.nvShown=()=>{document.querySelectorAll('[data-v]').forEach(el=>el.dataset.v=0);$('meter-bar').style.width='0';void $('meter-bar').offsetWidth;renderStats();enter()};
 window.nvSetLeads=(source,arr)=>{
   leadSources[source]=arr;
   LEADS=Object.values(leadSources).flat().sort((a,b)=>(b.date||0)-(a.date||0));
@@ -444,7 +810,7 @@ onAuthStateChanged(auth,user=>{
   if(!user){gate('הגישה מורשית לחשבון המנהל בלבד',true,false);return}
   const ok=user.uid===ALLOWED_UID||(user.email||'').toLowerCase()===ALLOWED_EMAIL;
   if(!ok){gate('החשבון '+(user.email||user.uid)+' אינו מורשה.',false,true,true);return}
-  g('auth').hidden=true;g('app').hidden=false;
+  g('auth').hidden=true;g('app').hidden=false;window.nvShown();
   ['orders','leads','submissions'].forEach(col=>{
     unsubs.push(onSnapshot(collection(db,col),
       snap=>window.nvSetLeads(col,snap.docs.map(d=>toLead(col,d))),
